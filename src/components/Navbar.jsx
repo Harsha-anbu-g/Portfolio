@@ -53,22 +53,6 @@ export default function Navbar() {
               <a href={link.href} {...linkProps(link.href)}>{link.label}</a>
             </li>
           ))}
-          <li>
-            <a
-              href="/Harshavardhan_AG_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                background: "#F0EAE0",
-                color: "#201C15",
-                padding: "0.4rem 1.1rem",
-                borderRadius: "999px",
-                letterSpacing: "0.05em",
-              }}
-            >
-              Resume
-            </a>
-          </li>
         </ul>
 
         {/* Mobile toggle */}
@@ -118,15 +102,6 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="/Harshavardhan_AG_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "#C9A227" }}
-            onClick={() => setMenuOpen(false)}
-          >
-            Resume
-          </a>
         </div>
       )}
     </nav>
