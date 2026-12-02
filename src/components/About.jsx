@@ -135,25 +135,6 @@ export default function About() {
             </div>
           </div>
         </div>
-
-        {/* ── Stats bar ── */}
-        <div className="about-stats" style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${profile.stats.length}, 1fr)`,
-          marginTop: "5rem",
-          background: "#9C7A2A",
-          borderRadius: "4px",
-          overflow: "hidden",
-        }}>
-          {profile.stats.map((stat, i) => (
-            <div key={i} className="stat-item" style={{
-              borderRight: i < profile.stats.length - 1 ? "1px solid rgba(255,255,255,0.2)" : "none",
-            }}>
-              <div className="stat-number">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
-          ))}
-        </div>
       </div>
 
       <style>{`
@@ -161,9 +142,6 @@ export default function About() {
           #about .about-grid {
             grid-template-columns: 1fr !important;
             gap: 2.5rem !important;
-          }
-          #about .about-stats {
-            grid-template-columns: repeat(2, 1fr) !important;
           }
           #about .about-photo-wrap img {
             height: 320px !important;

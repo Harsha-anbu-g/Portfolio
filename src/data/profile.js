@@ -24,7 +24,7 @@ const profile = {
   subtext:
     "I specialize in React, Spring Boot, and secure backend systems, building production-ready applications with clean architecture, strong fundamentals, and an AI-accelerated workflow built on Claude Code.",
   about: [
-    "Software developer with four years of work experience building web apps and cloud services end to end, from features to test automation and DevOps. I hold a Master's in Applied Computer Science from Concordia University, Montreal, and work mainly in Java, Spring Boot, and React.",
+    "Software developer with work experience building web apps and cloud services end to end, from features to test automation and DevOps. I hold a Master's in Applied Computer Science from Concordia University, Montreal, and work mainly in Java, Spring Boot, and React.",
     "Creator of Towinly, a trust-based platform that connects elderly people with younger helpers nearby. I built it end to end: a Java 21 and Spring Boot backend with 129 REST endpoints and 1,006 tests, a React 19 web app, and a React Native iOS app in TestFlight. It runs WebSocket chat, push notifications, family accounts, and an emergency SOS flow with Twilio SMS on PostgreSQL, Redis, and Docker, and I deploy it on Railway and Vercel.",
     "I don't just solve problems, I find them first. Focused on clean API design, secure authentication, and code that is maintainable and built to last.",
     "A deep worker by nature — slow is smooth, and smooth is fast. I contribute consistently across every stage of a project, not just where it's visible.",
@@ -334,14 +334,6 @@ const profile = {
     { label: "Coursework", href: "#coursework" },
     { label: "Beyond Code", href: "#beyond-code" },
     { label: "Contact", href: "#contact" },
-  ],
-
-  /* Von Restorff: this band is the loudest block on the page, so it carries
-     the three facts other candidates cannot claim, taken from the resume. */
-  stats: [
-    { label: "Years Experience", value: "4" },
-    { label: "REST Endpoints", value: "129" },
-    { label: "Automated Tests", value: "2,402" },
   ],
 
   currentStatus: "Master's in Applied Computer Science, Concordia University, Montreal — completed 2026",

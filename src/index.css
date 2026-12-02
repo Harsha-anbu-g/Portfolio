@@ -616,25 +616,7 @@ body {
   background: rgba(201, 162, 39, 0.12);
 }
 
-/* ─── Stats / Counter bar ────────────────────────────── */
-.stats-bar {
-  background: #9C7A2A;
-  padding: 3.5rem 0;
-}
-
-.stat-item {
-  text-align: center;
-  padding: 0 2rem;
-}
-
-.stat-number {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-  margin-bottom: 0.4rem;
-}
-
+/* ─── Stat label (the Towinly AI tab inherits this) ──── */
 .stat-label {
   font-size: 0.8rem;
   font-weight: 500;
@@ -1093,14 +1075,6 @@ body {
   .btn-outline-white {
     width: 100%;
     justify-content: center;
-  }
-
-  /* Stat bar */
-  .stat-item {
-    padding: 1.25rem 0.5rem;
-  }
-  .stat-number {
-    font-size: 1.75rem;
   }
 
   /* Scroll to top — keep clear of the iOS home-indicator area */
