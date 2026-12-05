@@ -37,6 +37,7 @@ export default {
       body: [
         "Every member carries a Trust Score. Open a helper's profile and read it before you say yes to anyone.",
         "Each person a helper has helped can add up to 15 points: 3 for a checked profile with ID, phone and photo, 7 for the seven steps of the Trust Ladder climbed together, and 5 from that person's review.",
+        "A friendship starts to count once the elder ends a help between the two of them.",
         "It is a reputation. It keeps changing as the helper connects with new people.",
       ],
       extra: "score",
@@ -94,7 +95,7 @@ export default {
       title: "SOS",
       body: [
         "Name up to three people: a daughter, a neighbour, a family friend. Their name, their number, who they are to you. Tap a name to call them.",
-        "One SOS button texts all of them at once. You may never need it. It is there.",
+        "One SOS button texts all of them at once, and the screen tells you who it reached: all of them, some, only family, or no one. Family who can see the alert get a ping too. You may never need it. It is there.",
       ],
       shots: ["elder-emergency-contacts"],
     },

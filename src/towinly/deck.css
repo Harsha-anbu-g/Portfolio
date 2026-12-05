@@ -52,6 +52,8 @@
 .panel-big { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.2rem, 9cqi, 4.6rem); line-height: 1.05; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25); }
 .panel-small { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); }
 .card-visual[data-kind="widget"] { overflow: auto; }
+/* Centre a tall widget only while it fits; past that it starts at the top so every row can scroll into view. */
+.card-visual[data-kind="widget"], .card-visual[data-kind="widget"] .visual-fg { place-items: safe center; }
 .card-visual[data-kind="widget"] .visual-fg { height: auto; min-height: 100%; }
 
 /* Controls under the card. */

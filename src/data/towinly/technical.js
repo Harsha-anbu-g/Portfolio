@@ -54,7 +54,7 @@ export default {
       id: "t-events",
       title: "Event-driven, and the jobs that run on their own",
       body: [
-        "Chat runs over WebSocket, with push notifications for messages and help activity. A scheduled job watches check-ins and texts the elder's emergency contacts after the quiet days they chose. SOS fans out to every contact at once over Twilio.",
+        "Chat runs over WebSocket, with push notifications for messages and help activity. A scheduled job watches check-ins and texts the elder's emergency contacts after the quiet days they chose. SOS fans out to every contact at once over Twilio. The screen reports who it reached, and the server refuses an SOS that reached no one instead of calling it sent.",
         "The demo accounts reset themselves a few minutes after a visitor's last change, so the public demo stays clean without anyone touching it.",
       ],
     },

@@ -170,7 +170,7 @@ const profile = {
       location: "Montreal, Canada",
       period: "Mar 2026 \u2013 Present",
       bullets: [
-        "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 144 OpenAPI-documented REST endpoints, 65 Flyway migrations, and 47 indexes over 946 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",
+        "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 144 OpenAPI-documented REST endpoints, 65 Flyway migrations, and 47 indexes over 950 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",
         "Kept personal details like phone numbers hidden until both people agree, measured by a 7-stage mutual-consent Trust Ladder where each stage unlocks only on confirmation from both sides, by designing the trust scoring system behind it.",
         "Closed real holes in my own authentication before launch, measured by account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users all found and fixed, by securing the API with Spring Security, JWT, Google OAuth 2.0, and role-based access control.",
         "Kept a solo build safe to refactor, measured by 1,225 JUnit 5 and Mockito tests gating every push alongside SonarQube and Snyk scans in GitHub Actions, by generating tests through AI sub-agents and reviewing each one.",
@@ -219,18 +219,18 @@ const profile = {
       bullets: [
         "Built Towinly, a platform that connects elderly people with younger helpers nearby. Trust grows in seven stages, and each stage unlocks more contact: messages first, then phone and video calls, then meeting in person.",
       ],
-      // Counted 2026-12-04 on origin/main of the Towinly web repo and the
+      // Counted 2026-12-05 on origin/main of the Towinly web repo and the
       // Towinly-App repo. The base resume (career-ops/base/baseresume.tex) still
       // carries the 2026-10-08 figures.
       metrics: [
-        { label: "Commits (Web + iOS)", value: "1,425" },
+        { label: "Commits (Web + iOS)", value: "1,431" },
         { label: "REST Endpoints", value: "144" },
         { label: "Automated Tests", value: "2,740" },
         { label: "iOS Screens", value: "56" },
         { label: "Flyway Migrations", value: "65" },
         { label: "Database Indexes", value: "47" },
       ],
-      metricsNote: "Built end to end: 946 commits on the web platform and 479 on the iOS app, April to November 2026.",
+      metricsNote: "Built end to end: 950 commits on the web platform and 481 on the iOS app, April to December 2026.",
       github: "https://github.com/Harsha-anbu-g/Towinly",
       appGithub: "https://github.com/Harsha-anbu-g/Towinly-App",
       live: TOWINLY_SITE,

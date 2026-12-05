@@ -22,6 +22,7 @@ export default {
       title: "Earn a Trust Score",
       body: [
         "Each person you help can add up to 15 points to your score: 3 for your checked profile, 7 for the seven steps you climb together, and 5 from their review.",
+        "A person starts to count once they end a help you did for them.",
         "The score is a reputation. It keeps changing as you connect with new people, and an elder reads it before saying yes.",
       ],
       extra: "score",

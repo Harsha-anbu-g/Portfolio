@@ -10,4 +10,6 @@ export const TIMELINE = [
   { when: "8 Oct 2026", what: "Version 1.1.0, build 26, goes to Apple for review." },
   { when: "19 to 27 Oct 2026", what: "The AI round: an MCP server, answers from the guide, agents, the move to OpenAI." },
   { when: "26 Oct 2026", what: "Reunions ship: seven steps from a wish to the send-off." },
+  { when: "15 Nov 2026", what: "A friendship counts toward the Trust Score once the elder ends a help between the two." },
+  { when: "26 Nov 2026", what: "SOS shows who it reached, and family get a ping." },
 ];
