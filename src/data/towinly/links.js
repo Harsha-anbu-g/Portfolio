@@ -26,7 +26,6 @@ export const HARSHA_LINKS = [
   { label: "GitHub", href: "https://github.com/Harsha-anbu-g", icon: "github" },
   { label: "Instagram", href: "https://www.instagram.com/harsha._.ag", icon: "instagram" },
   { label: "agharsha.anbu@gmail.com", href: "mailto:agharsha.anbu@gmail.com", icon: "mail" },
-  { label: "Resume", href: "/Harshavardhan_AG_Resume.pdf", icon: "doc" },
 ];
 
 /** The four links the top bar shows, in order. */
