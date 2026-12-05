@@ -14,24 +14,9 @@ const ExternalIcon = () => (
 
 export default function FeaturedProject() {
   const towin = profile.projects[0];
-  const [overview, ...details] = towin.bullets;
+  const [overview] = towin.bullets;
   /* Show the domain exactly as registered, derived from the live URL so the two never drift apart. */
   const liveDomain = new URL(towin.live).hostname;
-
-  /* One title per detail bullet in profile.js, in the same order. When a bullet
-     is added there, add its title here or the card renders without a heading. */
-  const featureTitles = [
-    "Progressive Trust Journey",
-    "Real-Time & Safety",
-    "Event-Driven Backend",
-    "Ask AI Assistant",
-    "AI-Accelerated Workflow",
-    "Automated Quality & Security",
-    "Security Hardening",
-    "Dependency Hygiene",
-    "iOS App in TestFlight",
-  ];
-  const features = details.map((text, i) => ({ title: featureTitles[i] ?? "", text }));
 
   return (
     <section id="featured" className="featured-section">
@@ -140,16 +125,6 @@ export default function FeaturedProject() {
 
         {/* Overview */}
         <p className="featured-overview">{overview}</p>
-
-        {/* Feature details */}
-        <div className="featured-features">
-          {features.map((f, i) => (
-            <div key={i} className="featured-feature">
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
-          ))}
-        </div>
 
         {/* Tech stack */}
         <div className="featured-tech">
@@ -477,49 +452,6 @@ export default function FeaturedProject() {
           line-height: 1.75;
           color: rgba(34, 30, 22, 0.72);
         }
-        .featured-features {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1.25rem;
-          margin-bottom: 2.5rem;
-        }
-        .featured-feature {
-          background: #FFFDF9;
-          border: 1px solid rgba(34, 30, 22, 0.06);
-          border-radius: 10px;
-          padding: 1.5rem;
-          transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-        @media (hover: hover) {
-          .featured-feature:hover {
-            border-color: rgba(156, 122, 42,0.35);
-            transform: translateY(-2px);
-          }
-        }
-        .featured-feature h3 {
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: #221E16;
-          margin: 0 0 0.6rem;
-          padding-left: 0.85rem;
-          position: relative;
-        }
-        .featured-feature h3::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 0.15rem;
-          bottom: 0.15rem;
-          width: 3px;
-          background: #9C7A2A;
-          border-radius: 2px;
-        }
-        .featured-feature p {
-          font-size: 0.9rem;
-          line-height: 1.6;
-          color: rgba(34, 30, 22, 0.60);
-          margin: 0;
-        }
         .featured-tech {
           display: flex;
           flex-wrap: wrap;
@@ -712,9 +644,6 @@ export default function FeaturedProject() {
         }
 
         @media (max-width: 900px) {
-          .featured-features {
-            grid-template-columns: 1fr;
-          }
           .featured-metrics {
             grid-template-columns: repeat(3, 1fr);
           }

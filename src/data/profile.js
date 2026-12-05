@@ -218,15 +218,6 @@ const profile = {
       tech: ["React 19", "React Native", "Expo", "Spring Boot", "Apache Kafka", "PostgreSQL", "pgvector", "Redis", "JWT", "WebSocket", "Docker", "Claude Code", "MCP", "OpenAI"],
       bullets: [
         "Built Towinly, a platform that connects elderly people with younger helpers nearby. Trust grows in seven stages, and each stage unlocks more contact: messages first, then phone and video calls, then meeting in person.",
-        "Both people confirm every step up the seven-stage Trust Ladder. An elder sees a helper's Trust Score, built per friendship from ladder stages, reviews, and profile completeness, before saying yes.",
-        "Built WebSocket chat, push notifications for messages and help activity, daily check-ins that family can see, server-side blocking in both directions, and an emergency SOS flow with inactivity checks and Twilio SMS.",
-        "Architected a Java 21 and Spring Boot backend with Apache Kafka events for connections and trust progress: 144 OpenAPI-documented REST endpoints, 28 JPA entities, 65 Flyway migrations, and 47 indexes on PostgreSQL, with Redis caching, AWS S3 storage, and OAuth2 and JWT security.",
-        "Built Ask AI, an in-app assistant for elders. OpenAI's gpt-6-luna answers from the real user guide through pgvector retrieval over 201 passages, calls read-only tools for the person's own data, and can propose a check-in or a help request that the person confirms in a native dialog before anything is written.",
-        "Designed an AI-accelerated workflow with Claude Code: specialized sub-agents, custom MCP servers, and tailored Skills and plugins that scaffold Spring Boot code, map JPA entities, and generate JUnit tests.",
-        "Automated 1,225 JUnit 5 and Mockito backend tests and 1,515 Jest tests for the iOS app, with Snyk and SonarQube scanning every push to main and AES-GCM encryption on the sealed letter box.",
-        "Hardened the API against my own mistakes: found and fixed account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users, behind Spring Security with JWT, Google OAuth 2.0, and role-based access control.",
-        "Cut 90 vulnerable dependency paths to 0, including 6 critical and 46 high, by upgrading Spring Boot, the AWS SDK, and Twilio with no breaking changes.",
-        "Shipped a React Native and Expo iOS app to TestFlight: 56 screens on the same Spring Boot backend, delivered as signed EAS builds under my Apple Developer account.",
       ],
       // Counted 2026-12-04 on origin/main of the Towinly web repo and the
       // Towinly-App repo. The base resume (career-ops/base/baseresume.tex) still
