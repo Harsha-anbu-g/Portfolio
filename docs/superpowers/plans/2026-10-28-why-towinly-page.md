@@ -252,7 +252,7 @@ Decision carried from the spec: the user-guide PDFs (5.6 to 17.9 MB each) are NO
 # files, and records the commit counts. Reads only; never writes into the Towinly projects.
 set -euo pipefail
 SRC="/Users/aghar/Documents/Projects/Towinly app"
-WEB="/Users/aghar/Documents/Projects/ToWin"
+WEB="/Users/aghar/Documents/Projects/Towinly"
 SHOTS="$SRC/docs/user-guide/screenshots/ios-framed"
 POSTS="$SRC/marketing/instagram/posts"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
