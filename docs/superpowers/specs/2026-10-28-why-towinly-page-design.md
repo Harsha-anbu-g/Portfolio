@@ -403,8 +403,8 @@ resume fact is hardcoded in a component.
 Towinly: `https://www.towinly.com/` · phone web `https://www.towinly.com/app` ·
 Instagram `https://www.instagram.com/towinly.trust/` ·
 LinkedIn `https://www.linkedin.com/company/towinly/` ·
-GitHub web `https://github.com/Harsha-anbu-g/Towin` ·
-GitHub app `https://github.com/Harsha-anbu-g/ToWin-App` ·
+GitHub web `https://github.com/Harsha-anbu-g/Towinly` ·
+GitHub app `https://github.com/Harsha-anbu-g/Towinly-App` ·
 demo video post (LinkedIn) as in `profile.js` `video`.
 Harsha: LinkedIn `https://www.linkedin.com/in/harsha-anbu-gowri` ·
 GitHub `https://github.com/Harsha-anbu-g` · Instagram `https://www.instagram.com/harsha._.ag` ·

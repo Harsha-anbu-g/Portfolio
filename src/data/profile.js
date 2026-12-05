@@ -229,7 +229,7 @@ const profile = {
         "Shipped a React Native and Expo iOS app to TestFlight: 56 screens on the same Spring Boot backend, delivered as signed EAS builds under my Apple Developer account.",
       ],
       // Counted 2026-12-04 on origin/main of the Towinly web repo and the
-      // ToWin-App repo. The base resume (career-ops/base/baseresume.tex) still
+      // Towinly-App repo. The base resume (career-ops/base/baseresume.tex) still
       // carries the 2026-10-08 figures.
       metrics: [
         { label: "Commits (Web + iOS)", value: "1,425" },
@@ -240,8 +240,8 @@ const profile = {
         { label: "Database Indexes", value: "47" },
       ],
       metricsNote: "Built end to end: 946 commits on the web platform and 479 on the iOS app, April to November 2026.",
-      github: "https://github.com/Harsha-anbu-g/Towin",
-      appGithub: "https://github.com/Harsha-anbu-g/ToWin-App",
+      github: "https://github.com/Harsha-anbu-g/Towinly",
+      appGithub: "https://github.com/Harsha-anbu-g/Towinly-App",
       live: TOWINLY_SITE,
       instagram: TOWINLY_INSTAGRAM,
       linkedin: TOWINLY_LINKEDIN,

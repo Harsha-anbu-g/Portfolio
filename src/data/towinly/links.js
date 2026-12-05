@@ -4,8 +4,8 @@ export const TOWINLY_PHONE_WEB = "https://www.towinly.com/app";
 export const DEMO_LOGIN = "https://www.towinly.com/login";
 export const TOWINLY_INSTAGRAM = "https://www.instagram.com/towinly.trust/";
 export const TOWINLY_LINKEDIN = "https://www.linkedin.com/company/towinly/";
-export const TOWINLY_GITHUB_WEB = "https://github.com/Harsha-anbu-g/Towin";
-export const TOWINLY_GITHUB_APP = "https://github.com/Harsha-anbu-g/ToWin-App";
+export const TOWINLY_GITHUB_WEB = "https://github.com/Harsha-anbu-g/Towinly";
+export const TOWINLY_GITHUB_APP = "https://github.com/Harsha-anbu-g/Towinly-App";
 export const TOWINLY_VIDEO =
   "https://www.linkedin.com/posts/harsha-anbu-gowri_fullstackdeveloper-springboot-java-ugcPost-7481541368083918848-WYBQ/";
 export const TOWINLY_HELP_EMAIL = "help@towinly.com";
