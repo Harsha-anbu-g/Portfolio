@@ -34,7 +34,7 @@ export default function Contact() {
           {/* ── Left: info ── */}
           <div>
             <p style={{ fontSize: "0.95rem", lineHeight: 1.8, color: "rgba(240,234,224,0.65)", marginBottom: "2.5rem" }}>
-              I'm open to full-time and part-time opportunities in full-stack development.
+              I'm open to full-time and part-time opportunities in software engineering.
               Whether it's a quick question or a project idea, feel free to reach out.
             </p>
 

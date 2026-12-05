@@ -24,19 +24,22 @@ export default function About() {
               />
             </div>
 
-            {/* LinkedIn cover card */}
+            {/* Profile banner */}
             <div style={{
               position: "relative",
               borderRadius: "2px",
               overflow: "visible",
             }}>
               <img
-                src="/linkedin coverpic.jpeg"
-                alt="LinkedIn profile banner"
+                src="/profile-banner.webp"
+                alt="Harshavardhan Anbuchezhian Gowri's profile banner"
+                width={1400}
+                height={467}
                 loading="lazy"
                 decoding="async"
                 style={{
                   width: "100%",
+                  height: "auto",
                   display: "block",
                   objectFit: "cover",
                   borderRadius: "2px",

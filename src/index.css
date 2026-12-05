@@ -231,6 +231,15 @@ body {
   }
 }
 
+/* The degree rides inside the role line so the role-to-badge spacing above
+   stays as it is. */
+.hero-degree {
+  display: block;
+  font-size: 0.8em;
+  margin-top: 0.4rem;
+  color: rgba(240,234,224,0.55);
+}
+
 .hero-status {
   display: inline-flex;
   align-items: center;

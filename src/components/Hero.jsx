@@ -57,6 +57,7 @@ export default function Hero() {
                   </a>
                 </>
               )}
+              {profile.degree && <span className="hero-degree">{profile.degree}</span>}
             </p>
 
             <div className="hero-status">

@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Share card source. Render at 1200x630 into public/og-image.png:
+     chrome-headless-shell --headless --hide-scrollbars --window-size=1200,630
+       --virtual-time-budget=8000 --screenshot=public/og-image.png <served url>
+     Then bump ?v=N on the three og/twitter image tags in index.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(900px 520px at 100% 0%, rgba(201, 162, 39, 0.16), transparent 70%),
+      #201C15;
+    font-family: "Poppins", sans-serif;
+    color: #F0EAE0;
+    position: relative;
+  }
+  .frame {
+    position: absolute;
+    inset: 35px;
+    border: 1px solid rgba(201, 162, 39, 0.22);
+    border-radius: 6px;
+  }
+  .bar {
+    position: absolute;
+    left: 96px;
+    top: 137px;
+    width: 4px;
+    height: 356px;
+    background: linear-gradient(#C9A227, rgba(201, 162, 39, 0.12));
+  }
+  .mono {
+    position: absolute;
+    right: 98px;
+    top: 76px;
+    font-family: "Lora", serif;
+    font-weight: 700;
+    font-size: 42px;
+    color: #C9A227;
+  }
+  .text { position: absolute; left: 134px; top: 134px; }
+  .label {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.36em;
+    color: #C9A227;
+  }
+  .first {
+    font-family: "Lora", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 84px;
+    line-height: 1;
+    color: #C9A227;
+    margin-top: 24px;
+  }
+  .rest {
+    font-family: "Lora", serif;
+    font-weight: 600;
+    font-size: 58px;
+    line-height: 1;
+    margin-top: 14px;
+  }
+  .role {
+    font-size: 27px;
+    color: rgba(240, 234, 224, 0.68);
+    margin-top: 28px;
+  }
+  .rule {
+    width: 92px;
+    height: 1px;
+    background: rgba(240, 234, 224, 0.28);
+    margin-top: 30px;
+  }
+  .stack {
+    font-size: 25px;
+    color: rgba(240, 234, 224, 0.72);
+    margin-top: 28px;
+  }
+  .stack i { font-style: normal; color: #C9A227; margin: 0 10px; }
+  .url {
+    position: absolute;
+    right: 97px;
+    bottom: 72px;
+    font-size: 22px;
+    font-weight: 500;
+    color: rgba(240, 234, 224, 0.5);
+  }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="bar"></div>
+  <div class="mono">HAG</div>
+  <div class="text">
+    <div class="label">PORTFOLIO</div>
+    <div class="first">Harshavardhan</div>
+    <div class="rest">Anbuchezhian Gowri</div>
+    <div class="role">Software Engineer</div>
+    <div class="rule"></div>
+    <div class="stack">Java<i>·</i>Python<i>·</i>React<i>·</i>Cloud</div>
+  </div>
+  <div class="url">harshavardhanag.com</div>
+</body>
+</html>

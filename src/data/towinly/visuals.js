@@ -44,7 +44,7 @@ export const VISUALS = {
   "t-events": { panel: { big: "WebSocket · Push · SMS", small: "chat, alerts, and the job that watches for quiet days" }, bg: "laptop-dark" },
   "t-api-first": { panel: { big: "108", small: "MCP tools, generated from the API's own doc comments" } },
   "t-security": { photo: "key-drawer" },
-  "t-quality": { panel: { big: "1,124 · 1,401", small: "backend tests (25 Oct 2026) and app tests (29 Aug 2026)" } },
+  "t-quality": { panel: { big: "1,225 · 1,515", small: "backend tests and app tests (4 Dec 2026)" } },
   "t-links": { bg: "books-stack" },
   // AI
   "ai-intro": { bg: "phone-blue" },

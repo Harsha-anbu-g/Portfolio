@@ -17,15 +17,17 @@ const profile = {
   photo: "/harsha-photo.webp",
   /* Rendered as the hero role line. The page <title> is set separately in index.html.
      founderOf adds "· Founder of <name>" with the name linked to the site. */
-  title: "Full-Stack Engineer",
+  title: "Software Engineer",
   founderOf: { name: "Towinly", url: TOWINLY_SITE },
+  /* Shown in the hero as a second, smaller line under the title. */
+  degree: "Master's in Applied Computer Science, Canada",
   headline:
-    "Full-Stack Engineer building reliable and scalable web applications.",
+    "Software Engineer building reliable and scalable web applications.",
   subtext:
-    "I specialize in React, Spring Boot, and secure backend systems, building production-ready applications with clean architecture, strong fundamentals, and an AI-accelerated workflow built on Claude Code.",
+    "I work across Java, Python, and React, building production-ready applications with clean architecture, strong fundamentals, and an AI-accelerated workflow built on Claude Code.",
   about: [
-    "Software developer with work experience building web apps and cloud services end to end, from features to test automation and DevOps. I hold a Master's in Applied Computer Science from Concordia University, Montreal, and work mainly in Java, Spring Boot, and React.",
-    "Creator of Towinly, a trust-based platform that connects elderly people with younger helpers nearby. I built it end to end: a Java 21 and Spring Boot backend with 129 REST endpoints and 1,006 tests, a React 19 web app, and a React Native iOS app in TestFlight. It runs WebSocket chat, push notifications, family accounts, and an emergency SOS flow with Twilio SMS on PostgreSQL, Redis, and Docker, and I deploy it on Railway and Vercel.",
+    "Software developer with work experience building web apps and cloud services end to end, from features to test automation and DevOps. I hold a Master's in Applied Computer Science from Concordia University, Montreal, and work across Java, Python, and React.",
+    "Creator of Towinly, a trust-based platform that connects elderly people with younger helpers nearby. I built it end to end: a Java 21 and Spring Boot backend with 144 REST endpoints and 1,225 tests, a React 19 web app, and a React Native iOS app in TestFlight. It runs WebSocket chat, push notifications, family accounts, and an emergency SOS flow with Twilio SMS on PostgreSQL, Redis, and Docker, and I deploy it on Railway and Vercel.",
     "I don't just solve problems, I find them first. Focused on clean API design, secure authentication, and code that is maintainable and built to last.",
     "A deep worker by nature — slow is smooth, and smooth is fast. I contribute consistently across every stage of a project, not just where it's visible.",
     "I design AI-accelerated workflows with Claude Code — specialized sub-agents, custom MCP servers, and tailored Skills and plugins — alongside GitHub Copilot, automating scaffolding, testing, and code review to stay focused on what actually matters.",
@@ -42,7 +44,7 @@ const profile = {
   /* The skills the resume summary leads with. Skills.jsx renders these as the
      odd ones out among the full list, so a recruiter scanning for a stack
      finds it without reading all ~70 tags. */
-  coreSkills: ["Java", "Spring Boot", "React", "React Native", "PostgreSQL", "Claude Code"],
+  coreSkills: ["Java", "Python", "React", "React Native", "PostgreSQL", "Claude Code"],
 
   skills: [
     {
@@ -158,7 +160,7 @@ const profile = {
 
   experience: [
     {
-      role: "Founder and Full Stack Developer",
+      role: "Founder and Software Engineer",
       company: "Towinly",
       // Von Restorff: the one entry that is his own product, marked as such.
       ownVenture: true,
@@ -168,10 +170,10 @@ const profile = {
       location: "Montreal, Canada",
       period: "Mar 2026 \u2013 Present",
       bullets: [
-        "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 129 OpenAPI-documented REST endpoints, 59 Flyway migrations, and 43 indexes over 879 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",
+        "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 144 OpenAPI-documented REST endpoints, 65 Flyway migrations, and 47 indexes over 946 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",
         "Kept personal details like phone numbers hidden until both people agree, measured by a 7-stage mutual-consent Trust Ladder where each stage unlocks only on confirmation from both sides, by designing the trust scoring system behind it.",
         "Closed real holes in my own authentication before launch, measured by account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users all found and fixed, by securing the API with Spring Security, JWT, Google OAuth 2.0, and role-based access control.",
-        "Kept a solo build safe to refactor, measured by 1,006 JUnit 5 and Mockito tests gating every push alongside SonarQube and Snyk scans in GitHub Actions, by generating tests through AI sub-agents and reviewing each one.",
+        "Kept a solo build safe to refactor, measured by 1,225 JUnit 5 and Mockito tests gating every push alongside SonarQube and Snyk scans in GitHub Actions, by generating tests through AI sub-agents and reviewing each one.",
         "Cleared the dependency backlog without breaking the build, measured by 90 vulnerable dependency paths cut to 0 (6 critical, 46 high), by upgrading Spring Boot, the AWS SDK, and Twilio with no breaking changes.",
         "Put one backend behind two clients, measured by a React Native and Expo iOS app shipped to TestFlight next to a React 19 and TypeScript web client on Vercel, by reusing the Spring Boot API unchanged and deploying it on Railway.",
       ],
@@ -203,7 +205,7 @@ const profile = {
       location: "Chennai, India",
       period: "Jan 2021 – Aug 2023",
       bullets: [
-        "Turned client requirements into REST APIs that outside teams called, measured by 5–10 production sites over MySQL, PostgreSQL, and Oracle with callers kept working through every change, by documenting each API contract in Java and Spring Boot.",
+        "Turned client requirements into REST APIs that outside teams called, measured by 5–10 production sites over MySQL, PostgreSQL, and Oracle with callers kept working through every change, by documenting each API contract.",
         "Stopped a live client site from stalling under load, measured by garbage-collection pauses of over 5 seconds cleared on a WebLogic application serving over 10,000 requests a day, by profiling the running JVM to find the objects being retained and fixing them in the middle layer.",
         "Released client changes on a controlled cadence, measured by 2–4 releases a month, each QA-tested, signed off, and rolled back when one broke, by running Jenkins test jobs before deploys to Linux, Azure, and Kubernetes and writing a runbook.",
       ],
@@ -218,25 +220,26 @@ const profile = {
         "Built Towinly, a platform that connects elderly people with younger helpers nearby. Trust grows in seven stages, and each stage unlocks more contact: messages first, then phone and video calls, then meeting in person.",
         "Both people confirm every step up the seven-stage Trust Ladder. An elder sees a helper's Trust Score, built per friendship from ladder stages, reviews, and profile completeness, before saying yes.",
         "Built WebSocket chat, push notifications for messages and help activity, daily check-ins that family can see, server-side blocking in both directions, and an emergency SOS flow with inactivity checks and Twilio SMS.",
-        "Architected a Java 21 and Spring Boot backend with Apache Kafka events for connections and trust progress: 129 OpenAPI-documented REST endpoints, 26 JPA entities, 59 Flyway migrations, and 43 indexes on PostgreSQL, with Redis caching, AWS S3 storage, and OAuth2 and JWT security.",
+        "Architected a Java 21 and Spring Boot backend with Apache Kafka events for connections and trust progress: 144 OpenAPI-documented REST endpoints, 28 JPA entities, 65 Flyway migrations, and 47 indexes on PostgreSQL, with Redis caching, AWS S3 storage, and OAuth2 and JWT security.",
         "Built Ask AI, an in-app assistant for elders. OpenAI's gpt-6-luna answers from the real user guide through pgvector retrieval over 201 passages, calls read-only tools for the person's own data, and can propose a check-in or a help request that the person confirms in a native dialog before anything is written.",
         "Designed an AI-accelerated workflow with Claude Code: specialized sub-agents, custom MCP servers, and tailored Skills and plugins that scaffold Spring Boot code, map JPA entities, and generate JUnit tests.",
-        "Automated 1,006 JUnit 5 and Mockito backend tests and 1,396 Jest tests for the iOS app, with Snyk and SonarQube scanning every push to main and AES-GCM encryption on the sealed letter box.",
+        "Automated 1,225 JUnit 5 and Mockito backend tests and 1,515 Jest tests for the iOS app, with Snyk and SonarQube scanning every push to main and AES-GCM encryption on the sealed letter box.",
         "Hardened the API against my own mistakes: found and fixed account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users, behind Spring Security with JWT, Google OAuth 2.0, and role-based access control.",
         "Cut 90 vulnerable dependency paths to 0, including 6 critical and 46 high, by upgrading Spring Boot, the AWS SDK, and Twilio with no breaking changes.",
-        "Shipped a React Native and Expo iOS app to TestFlight: 54 screens on the same Spring Boot backend, delivered as signed EAS builds under my Apple Developer account.",
+        "Shipped a React Native and Expo iOS app to TestFlight: 56 screens on the same Spring Boot backend, delivered as signed EAS builds under my Apple Developer account.",
       ],
-      // Synced 2026-10-08 with the base resume (career-ops/base/baseresume.tex),
-      // which measures the Towinly web repo and the ToWin-App repo.
+      // Counted 2026-12-04 on origin/main of the Towinly web repo and the
+      // ToWin-App repo. The base resume (career-ops/base/baseresume.tex) still
+      // carries the 2026-10-08 figures.
       metrics: [
-        { label: "Commits (Web + iOS)", value: "1,276" },
-        { label: "REST Endpoints", value: "129" },
-        { label: "Automated Tests", value: "2,402" },
-        { label: "iOS Screens", value: "54" },
-        { label: "Flyway Migrations", value: "59" },
-        { label: "Database Indexes", value: "43" },
+        { label: "Commits (Web + iOS)", value: "1,425" },
+        { label: "REST Endpoints", value: "144" },
+        { label: "Automated Tests", value: "2,740" },
+        { label: "iOS Screens", value: "56" },
+        { label: "Flyway Migrations", value: "65" },
+        { label: "Database Indexes", value: "47" },
       ],
-      metricsNote: "Built end to end: 879 commits on the web platform and 397 on the iOS app, April to September 2026.",
+      metricsNote: "Built end to end: 946 commits on the web platform and 479 on the iOS app, April to November 2026.",
       github: "https://github.com/Harsha-anbu-g/Towin",
       appGithub: "https://github.com/Harsha-anbu-g/ToWin-App",
       live: TOWINLY_SITE,

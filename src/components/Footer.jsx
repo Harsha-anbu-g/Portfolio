@@ -12,8 +12,8 @@ export default function Footer() {
           <div>
             <h3 className="footer-col-title">Harsha.</h3>
             <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.8, marginBottom: "1.5rem" }}>
-              Full-Stack Engineer based in Montreal, Canada. Building reliable and scalable web
-              applications with Java, Spring Boot, and React.
+              Software Engineer based in Montreal, Canada. Building reliable and scalable web
+              applications with Java, Python, and React.
             </p>
             {/* Icon socials row */}
             <div className="footer-social">

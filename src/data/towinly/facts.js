@@ -3,16 +3,16 @@ import gen from "./generated/facts.json";
 
 export const FACTS = [
   { value: (gen.webCommits + gen.appCommits).toLocaleString("en-CA"), label: "commits on main, web and app together", asOf: gen.countedOn },
-  { value: "129", label: "REST endpoints across 22 controllers", asOf: "2026-10-28" },
-  { value: "1,124", label: "backend tests", asOf: "2026-10-25" },
-  { value: "1,401", label: "app tests, more since", asOf: "2026-08-29" },
+  { value: "144", label: "REST endpoints across 23 controllers", asOf: "2026-12-04" },
+  { value: "1,225", label: "backend tests", asOf: "2026-12-04" },
+  { value: "1,515", label: "app tests", asOf: "2026-12-04" },
   { value: "108", label: "MCP tools, generated from the API", asOf: "2026-10-25" },
   { value: "3", label: "languages: English, French, Tamil", asOf: "2026-10-28" },
   { value: "20", label: "demo people, three of them one tap away", asOf: "2026-10-28" },
 ];
 
 export const BUILD_LINE =
-  "One person, about six and a half months so far, alongside a master's and a job search.";
+  "One person, about seven and a half months so far, alongside a master's and a job search.";
 
 export const AI_TOOLS = [
   "Claude Code, which did most of the work",
