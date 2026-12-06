@@ -48,7 +48,7 @@ const profile = {
   /* The skills the resume summary leads with. Skills.jsx renders these as the
      odd ones out among the full list, so a recruiter scanning for a stack
      finds it without reading all ~70 tags. */
-  coreSkills: ["Java", "Python", "React", "React Native", "PostgreSQL", "Claude Code"],
+  coreSkills: ["Java", "Python", "JavaScript", "TypeScript", "React Native", "PostgreSQL", "Claude Code"],
 
   skills: [
     {
