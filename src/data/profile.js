@@ -315,14 +315,14 @@ const profile = {
       website: "https://www.concordia.ca",
       location: "Montreal, Canada",
       period: "Jan 2025 – Aug 2026",
-      detail: "Completed · 45/45 credits",
+      detail: "GPA: 3.32/4",
     },
     {
       degree: "Bachelor's in Information Technology",
       school: "Coimbatore Institute of Technology",
       website: "https://www.cit.edu.in",
       location: "India",
-      detail: "GPA: 8.51/10",
+      detail: "First Class with Distinction · GPA: 8.51/10",
     },
     {
       degree: "Higher Secondary — Maths & Computer Science",
