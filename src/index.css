@@ -797,7 +797,7 @@ body {
   color: #C9A227;
 }
 
-/* display is controlled by the `hidden md:flex` utilities on the element;
+/* display is controlled by the `hidden lg:flex` utilities on the element;
    declaring it here would out-cascade Tailwind's layered utilities and
    leak the desktop links onto mobile */
 .clark-nav-links {
@@ -806,6 +806,14 @@ body {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+/* Just above the breakpoint the row is at its tightest, so the links sit a
+   little closer and the logo keeps its breathing room. */
+@media (max-width: 1150px) {
+  .clark-nav-links {
+    gap: 1.5rem;
+  }
 }
 
 .clark-nav-links a {
@@ -888,6 +896,45 @@ body {
 
 .clark-mobile-menu a:hover {
   color: #C9A227;
+}
+
+/* Von Restorff: the one menu entry that leaves the page is the one that looks
+   different. A gold hairline pill on the dark bar; cream fill on hover, since
+   gold is never a button fill. */
+.clark-nav-links a.nav-button,
+.clark-mobile-menu a.nav-button {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(201,162,39,0.6);
+  border-radius: 999px;
+  color: #F0EAE0;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.clark-nav-links a.nav-button {
+  padding: 0.45rem 1rem;
+}
+.clark-nav-links a.nav-button::after {
+  display: none;
+}
+/* Fitts: the pill is about 34px tall, so the hit box grows to 44px. */
+.clark-nav-links a.nav-button::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.clark-mobile-menu a.nav-button {
+  min-height: 44px;
+  margin-top: 0.9rem;
+  padding: 0.6rem 1.25rem;
+}
+.clark-nav-links a.nav-button:hover,
+.clark-mobile-menu a.nav-button:hover,
+.clark-mobile-menu a.nav-button:active {
+  background: #F0EAE0;
+  border-color: #F0EAE0;
+  color: #201C15;
 }
 
 /* ─── Scroll to top ──────────────────────────────────── */

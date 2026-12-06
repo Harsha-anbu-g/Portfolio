@@ -344,6 +344,11 @@ const profile = {
     { label: "Contact", href: "#contact" },
   ],
 
+  /* The one menu entry that leaves the page: the private Deep Work planner.
+     Kept out of navLinks because those are in-page anchors the navbar tracks
+     as you scroll, and this is a separate page. */
+  deepWorkLink: { label: "Deep Work", href: "/deep-work/" },
+
   currentStatus: "Master's in Applied Computer Science, Concordia University, Montreal — completed 2026",
 
   coursework: [

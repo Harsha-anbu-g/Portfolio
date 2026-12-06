@@ -46,13 +46,19 @@ export default function Navbar() {
           Harsha<span>.</span>
         </a>
 
-        {/* Desktop links */}
-        <ul className="clark-nav-links hidden md:flex">
+        {/* Desktop links. They need about 1000px with the Deep Work button, so
+            the bar switches to the toggle below the lg breakpoint (1024px). */}
+        <ul className="clark-nav-links hidden lg:flex">
           {profile.navLinks.map((link) => (
             <li key={link.href}>
               <a href={link.href} {...linkProps(link.href)}>{link.label}</a>
             </li>
           ))}
+          <li>
+            <a href={profile.deepWorkLink.href} className="nav-button">
+              {profile.deepWorkLink.label}
+            </a>
+          </li>
         </ul>
 
         {/* Mobile toggle */}
@@ -60,7 +66,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
-          className="md:hidden flex flex-col justify-center gap-1.5 p-3 min-h-11 min-w-11"
+          className="lg:hidden flex flex-col justify-center gap-1.5 p-3 min-h-11 min-w-11"
         >
           <span
             style={{
@@ -96,12 +102,15 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="clark-mobile-menu md:hidden">
+        <div className="clark-mobile-menu lg:hidden">
           {profile.navLinks.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} {...linkProps(link.href)}>
               {link.label}
             </a>
           ))}
+          <a href={profile.deepWorkLink.href} className="nav-button">
+            {profile.deepWorkLink.label}
+          </a>
         </div>
       )}
     </nav>
