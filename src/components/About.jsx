@@ -83,7 +83,7 @@ export default function About() {
                   </svg>
                   Location
                 </span>
-                <span className="info-value">Montreal, Canada</span>
+                <span className="info-value">Canada</span>
               </li>
               <li>
                 <span className="info-label" style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>

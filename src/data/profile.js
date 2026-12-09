@@ -171,7 +171,7 @@ const profile = {
       website: TOWINLY_SITE,
       instagram: TOWINLY_INSTAGRAM,
       linkedin: TOWINLY_LINKEDIN,
-      location: "Montreal, Canada",
+      location: "Canada",
       period: "Mar 2026 \u2013 Present",
       bullets: [
         "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 144 OpenAPI-documented REST endpoints, 65 Flyway migrations, and 47 indexes over 950 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",

@@ -75,7 +75,7 @@ export default function Contact() {
               </div>
               <div>
                 <p style={{ fontSize: "0.75rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "rgba(240,234,224,0.5)", marginBottom: "0.2rem" }}>Location</p>
-                <span style={{ fontSize: "0.9rem", color: "#F0EAE0", fontWeight: 500 }}>Montreal, Quebec, Canada</span>
+                <span style={{ fontSize: "0.9rem", color: "#F0EAE0", fontWeight: 500 }}>Canada</span>
               </div>
             </div>
 

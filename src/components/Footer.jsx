@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <h3 className="footer-col-title">Harsha.</h3>
             <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.8, marginBottom: "1.5rem" }}>
-              Software Engineer based in Montreal, Canada. Building reliable and scalable web
+              Software Engineer based in Canada. Building reliable and scalable web
               applications with Java, Python, and React.
             </p>
             {/* Icon socials row */}
@@ -111,7 +111,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.6 }}>Montreal, Quebec, Canada</span>
+                <span style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.6 }}>Canada</span>
               </div>
               <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
                 <svg style={{ flexShrink: 0, color: "#C9A227" }} width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
