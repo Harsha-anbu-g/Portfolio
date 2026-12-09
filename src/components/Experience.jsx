@@ -6,7 +6,7 @@ export default function Experience() {
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 5%" }}>
         {/* Heading */}
         <div style={{ position: "relative", marginBottom: "3.5rem" }}>
-          <span className="ghost-heading">Resume</span>
+          <span className="ghost-heading">Experience</span>
           <span className="section-label">My Story</span>
           <h2 className="section-title">Experience &amp; Education</h2>
         </div>
