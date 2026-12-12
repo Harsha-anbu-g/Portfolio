@@ -52,6 +52,13 @@ for (const n of POSTS) {
   const block = captionBlock(n);
   out[n] = { ...block, alt: altText(block.file) };
 }
+// The filter above only knows one phrasing. If a caption or alt text ever names the
+// city another way, stop here instead of publishing it.
+const CITY = /montr[eé]al/i;
+const leaked = Object.entries(out).filter(([, post]) => CITY.test(JSON.stringify(post)));
+if (leaked.length > 0) {
+  throw new Error(`city name still present in post(s) ${leaked.map(([n]) => n).join(", ")}; extend withoutCity`);
+}
 const gen = new URL("../src/data/towinly/generated/", import.meta.url).pathname;
 mkdirSync(gen, { recursive: true });
 writeFileSync(join(gen, "captions.json"), JSON.stringify(out, null, 2) + "\n");
