@@ -30,8 +30,8 @@ const profile = {
     "I work across Java, Python, and TypeScript, and I hold a Master's in Applied Computer Science from Concordia University in Montreal, Canada.",
     "At Vosyn, I built backend services for ads, translation, and content checks, and moved ad serving into its own service with no downtime.",
     "At Ideal Corporate Services, I built backend systems for client projects. I designed the SQL schemas, built the REST APIs, wrote the tests, and traced production outages to their cause while on call.",
-    "At Ernst & Young (EY), I wrote SQL Server queries over datasets of 10 million rows or more for audit review.",
-    "My most recent project is Towinly, a platform that connects older people with younger helpers nearby. I designed, built, and deployed it myself, with 144 REST endpoints and 2,740 automated tests.",
+    "At Ernst & Young (EY), I wrote SQL Server queries on client datasets of over 10,000 rows for audit review.",
+    "My most recent project is Towinly, a platform that connects older people with younger helpers nearby. I designed, built, and deployed it myself, with 129 REST endpoints and 2,493 automated tests.",
     "I like working on a team. On my last one I reviewed about 10 pull requests a week and took 2 interns and 1 new hire through their first production features.",
     "I use Claude Code and GitHub Copilot to speed up scaffolding, testing, and code review, and I read every line they write before it merges.",
     "If your team needs an engineer who can take a feature from design to production, send me a message.",
@@ -174,23 +174,34 @@ const profile = {
       location: "Canada",
       period: "Mar 2026 \u2013 Present",
       bullets: [
-        "Built and deployed a full stack platform for older adults and nearby helpers, solo, measured by 144 OpenAPI-documented REST endpoints, 65 Flyway migrations, and 47 indexes over 950 commits, by owning every design call in Java 21, Spring Boot 3.5, and PostgreSQL.",
+        // Resume bullets, word for word (the domain keeps its www, as everywhere on this site).
+        "Built and deployed a full stack platform solo + AI, live at www.towinly.com on its own Spring Boot server and PostgreSQL database with 129 REST endpoints; pushed 895 commits to GitHub, demonstrating ownership from design to rollout.",
+        "Shipped a React Native, Expo, and TypeScript iOS app to TestFlight with 57 screens, 1,445 Jest tests, and 415 commits; submitted it to the App Store, now under Apple review, demonstrating thorough testing and attention to quality.",
+        "Cut 90 vulnerable dependency paths to 0 and grew the suite to 1,048 JUnit tests with SonarQube and Snyk in GitHub Actions, demonstrating high-quality code and CI/CD practice.",
+        "Designed a custom AI-accelerated workflow using Claude Code with reusable skills, sub-agents, and custom MCP servers; automated scaffolding, JPA mapping and test generation across 20 modules, demonstrating AI awareness in software development.",
+        // Portfolio extras. They add to the resume and must never contradict it.
         "Kept personal details like phone numbers hidden until both people agree, measured by a 7-stage mutual-consent Trust Ladder where each stage unlocks only on confirmation from both sides, by designing the trust scoring system behind it.",
         "Closed real holes in my own authentication before launch, measured by account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users all found and fixed, by securing the API with Spring Security, JWT, Google OAuth 2.0, and role-based access control.",
-        "Kept a solo build safe to refactor, measured by 1,225 JUnit 5 and Mockito tests gating every push alongside SonarQube and Snyk scans in GitHub Actions, by generating tests through AI sub-agents and reviewing each one.",
         "Cleared the dependency backlog without breaking the build, measured by 90 vulnerable dependency paths cut to 0 (6 critical, 46 high), by upgrading Spring Boot, the AWS SDK, and Twilio with no breaking changes.",
         "Put one backend behind two clients, measured by a React Native and Expo iOS app shipped to TestFlight next to a React 19 and TypeScript web client on Vercel, by reusing the Spring Boot API unchanged and deploying it on Railway.",
       ],
     },
     {
-      role: "Software Engineer",
+      role: "Backend Developer",
       company: "Vosyn",
       location: "Canada",
       period: "Apr 2026 – Sep 2026",
       bullets: [
+        // Resume bullets, word for word.
+        "Owned an ad-decision microservice end to end in Java and Spring Boot on Google Cloud Run; consumed Kafka campaign-change events to refresh the cache within 60 seconds.",
+        "Built 6 to 9 REST endpoints in Java returning JSON from the ML team's translation models; partnered with ML engineers across a multi-country pod on each endpoint's design.",
+        "Debugged a teammate's untested Java branch for a real-time watch-party feature at three privilege levels; closed 8 defects and restored a 126/126 suite from 6 never-failing tests.",
+        "Shipped 20 or more pull requests through GitHub Actions CI/CD with lint and format checks on every push; built a Docker Compose stack that 3 or more teammates ran locally.",
+        "Covered a frontend developer's absence by learning the codebase from handover notes; shipped 3 frontend tickets in 2 weeks and wrote up two fix options for the lead's decision.",
+        // Portfolio extras. They add to the resume and must never contradict it.
         "Designed and shipped the translation request REST API, contract first, cutting server errors from 2.4% to 0.3%.",
         "Built a Kafka consumer for content checks with retries and a dead letter topic, cutting videos never checked from 1.5% to under 0.05%.",
-        "Added a Redis cache to the ad pick service to cut ad decision latency, with invalidation so a paused campaign stops showing.",
+        "Added a Redis cache to the ad-decision service to cut ad decision latency, with invalidation so a paused campaign stops showing.",
         "Moved ad serving out of the main backend into its own service with 0 minutes of downtime, and cut rollback from 30 minutes to under 5.",
         "Added a required column to a 3 million row PostgreSQL table with no downtime, using a batched backfill.",
         "Added a rate limit on translation requests, taking queue backups from 3 incidents in one quarter to 0 in the next.",
@@ -205,15 +216,26 @@ const profile = {
       location: "Chennai, India",
       period: "Dec 2023 – Feb 2024",
       bullets: [
-        "Flagged weekend postings, round amounts, and manual entries for audit review, measured by client datasets of 10 million rows or more at banks and financial-services firms, by writing and optimizing SQL Server queries over journal entries and general ledger rows.",
+        // Resume bullets, word for word. The old single bullet said 10 million rows,
+        // which contradicted the resume, so it was replaced, not kept as an extra.
+        "Flagged weekend postings, round amounts and manual entries for audit review across client datasets of over 10,000 rows, by writing and optimizing SQL Server queries for banks and financial-services clients.",
+        "Assisted with communicating SQL findings to audit stakeholders across 2 to 3 client companies a day, usually answering questions the same day; documented every query and workflow for reuse.",
       ],
     },
     {
-      role: "Software Engineer",
+      role: "Software Developer (Java)",
       company: "Ideal Corporate Services",
       location: "Chennai, India",
       period: "Jan 2021 – Aug 2023",
       bullets: [
+        // Resume bullets, word for word.
+        "Built REST APIs in Java and Spring Boot exchanging JSON for 5 to 10 production sites over MySQL, PostgreSQL and Oracle; documented every API contract for outside callers.",
+        "Built 5+ SOAP web services in Java that outside systems called to exchange records and verify statuses for a healthcare client; documented each contract for the calling teams.",
+        "Led upgrades of 5 or more J2EE client applications on WebLogic to newer Java and framework versions; built and deployed their WAR and EAR packages and configured their data sources.",
+        "Built client web front ends in JavaScript, HTML, CSS, jQuery and AJAX from client-approved designs across 5 or more production sites; wired each screen to the REST APIs behind it.",
+        "Containerized an application with Docker and ran Jenkins test jobs before 2 to 4 monthly releases; wrote unit and integration tests and rolled back a broken release by runbook.",
+        "Closed roughly 5 to 15 bug tickets a month at 2nd and 3rd level support; reviewed teammates' pull requests and onboarded a junior developer on shared code across client sites.",
+        // Portfolio extras. They add to the resume and must never contradict it.
         "Built REST APIs and SQL schemas for client projects: an online shop, a scan centre booking system, a college fee portal, and a government portal.",
         "Designed slot booking for a scan centre so two people cannot take the same slot, taking double bookings from 9 a month to 0.",
         "Traced a site outage on call to one report query that held every database connection, fixed it, and wrote the post incident note.",
@@ -233,18 +255,20 @@ const profile = {
       bullets: [
         "Built Towinly, a platform that connects elderly people with younger helpers nearby. Trust grows in seven stages, and each stage unlocks more contact: messages first, then phone and video calls, then meeting in person.",
       ],
-      // Counted 2026-12-05 on origin/main of the Towinly web repo and the
-      // Towinly-App repo. The base resume (career-ops/base/baseresume.tex) still
-      // carries the 2026-10-08 figures.
+      // Owner call 2026-12-12: the portfolio shows the resume's Towinly numbers.
+      // They are the true counts on origin/main of both repos on 2026-10-08
+      // (895 + 415 commits, 129 endpoints, 1,048 + 1,445 tests; 57 screens counts
+      // every route file under app/, layouts included). Migrations and indexes
+      // are not on the resume and keep their 2026-12-04 counts.
       metrics: [
-        { label: "Commits (Web + iOS)", value: "1,431" },
-        { label: "REST Endpoints", value: "144" },
-        { label: "Automated Tests", value: "2,740" },
-        { label: "iOS Screens", value: "56" },
+        { label: "Commits (Web + iOS)", value: "1,310" },
+        { label: "REST Endpoints", value: "129" },
+        { label: "Automated Tests", value: "2,493" },
+        { label: "iOS Screens", value: "57" },
         { label: "Flyway Migrations", value: "65" },
         { label: "Database Indexes", value: "47" },
       ],
-      metricsNote: "Built end to end: 950 commits on the web platform and 481 on the iOS app, April to December 2026.",
+      metricsNote: "Built end to end: 895 commits on the web platform and 415 on the iOS app, April to October 2026.",
       github: "https://github.com/Harsha-anbu-g/Towinly",
       appGithub: "https://github.com/Harsha-anbu-g/Towinly-App",
       live: TOWINLY_SITE,

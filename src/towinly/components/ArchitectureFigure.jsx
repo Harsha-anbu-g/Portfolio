@@ -31,7 +31,7 @@ export default function ArchitectureFigure() {
         <Box x={250} y={52} w={180} h={48} title="Web app" sub="React 19, Vite, Vercel" />
         <Box x={460} y={52} w={180} h={48} title="Phone web" sub="towinly.com/app" />
         <path d="M130 100v40M340 100v40M550 100v40" stroke="#9C7A2A" strokeWidth={1.4} fill="none" markerEnd="url(#arrow)" />
-        <Box x={120} y={150} w={440} h={60} title="Spring Boot API, Java 21, on Railway" sub="144 REST endpoints, WebSocket chat, push, scheduled jobs, 108 MCP tools generated from it" />
+        <Box x={120} y={150} w={440} h={60} title="Spring Boot API, Java 21, on Railway" sub="129 REST endpoints, WebSocket chat, push, scheduled jobs, 108 MCP tools generated from it" />
         <path d="M200 210v40M340 210v40M480 210v40" stroke="#9C7A2A" strokeWidth={1.4} fill="none" markerEnd="url(#arrow)" />
         <Box x={20} y={260} w={640} h={120} title="" band />
         <text x={340} y={280} {...SMALL}>What it stands on</text>

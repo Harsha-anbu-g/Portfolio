@@ -29,7 +29,7 @@ export default {
       body: ["Counts move. The date tells you when each was true."],
       extra: "stats",
       more: [
-        "144 REST endpoints across 23 controllers, counted on 4 December 2026. 314 Java source files and 137 Java test files on the backend; 190 source files and 213 test files on the app. 20 API modules on the app side, one named function per action.",
+        "129 REST endpoints across 22 controllers, counted on 8 October 2026. By 4 December 2026: 314 Java source files and 137 Java test files on the backend; 190 source files and 213 test files on the app. 20 API modules on the app side, one named function per action.",
       ],
     },
     {
@@ -83,7 +83,7 @@ export default {
       id: "t-quality",
       title: "Quality",
       body: [
-        "Tests first, on both sides: 1,225 backend tests and 1,515 app tests (both counted on 4 December 2026). CI on every push, with SonarQube and Snyk scanning. The store listing has its own test that recounts every field and fails on an em dash.",
+        "Tests first, on both sides: 1,048 backend tests and 1,445 app tests (both counted on 8 October 2026). CI on every push, with SonarQube and Snyk scanning. The store listing has its own test that recounts every field and fails on an em dash.",
         "In the AI round, a security review ran on every commit and findings were fixed the same day.",
       ],
     },
