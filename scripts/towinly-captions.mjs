@@ -11,6 +11,9 @@ const captions = readFileSync(join(MK, "CAPTIONS-TO-POST.txt"), "utf8").split("\
 const altFile = readFileSync(join(MK, "instagram/captions.md"), "utf8").split("\n");
 const POSTS = ["33", "34", "35", "36", "37", "38", "39", "42", "40", "41", "02", "47"];
 const isRule = (l) => /^=+$/.test(l) || /^#+$/.test(l);
+// Owner call 2026-12-12: the portfolio never names his city. The one caption that
+// does loses those two words here; everything else stays word for word.
+const withoutCity = (s) => s.replace(/ in Montreal\b/g, "");
 
 function captionBlock(n) {
   const start = captions.findIndex((l) => l.startsWith(`IMAGE: towinly-ig-${n}-`));
@@ -23,6 +26,7 @@ function captionBlock(n) {
   for (; i < captions.length && !isRule(captions[i]); i++) body.push(captions[i]);
   const paragraphs = body
     .map((s) => s.replace(/\s*🐢\s*$/, "").replace(/^🐢\s*/, "").trim())
+    .map(withoutCity)
     .filter((s) => s && !s.startsWith("#") && !/^The website is live now/.test(s) && !/Link in bio/.test(s));
   let part = null;
   const m = paragraphs[0]?.match(/^Part (\d) of 6\.$/);

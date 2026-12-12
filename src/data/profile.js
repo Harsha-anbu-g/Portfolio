@@ -27,7 +27,7 @@ const profile = {
     "I work across Java, Python, and React, building production-ready applications with clean architecture, strong fundamentals, and an AI-accelerated workflow built on Claude Code.",
   about: [
     "I am a Software Engineer who designs, builds, tests, and ships software, and I use AI tools to do it faster. I build REST APIs on PostgreSQL and SQL databases, deploy them to the cloud through CI/CD pipelines, and design them to scale, stay secure, recover from failure, and respond fast.",
-    "I work across Java, Python, and TypeScript, and I hold a Master's in Applied Computer Science from Concordia University in Montreal, Canada.",
+    "I work across Java, Python, and TypeScript, and I hold a Master's in Applied Computer Science from Concordia University in Canada.",
     "At Vosyn, I built backend services for ads, translation, and content checks, and moved ad serving into its own service with no downtime.",
     "At Ideal Corporate Services, I built backend systems for client projects. I designed the SQL schemas, built the REST APIs, wrote the tests, and traced production outages to their cause while on call.",
     "At Ernst & Young (EY), I wrote SQL Server queries on client datasets of over 10,000 rows for audit review.",
@@ -179,11 +179,6 @@ const profile = {
         "Shipped a React Native, Expo, and TypeScript iOS app to TestFlight with 57 screens, 1,445 Jest tests, and 415 commits; submitted it to the App Store, now under Apple review, demonstrating thorough testing and attention to quality.",
         "Cut 90 vulnerable dependency paths to 0 and grew the suite to 1,048 JUnit tests with SonarQube and Snyk in GitHub Actions, demonstrating high-quality code and CI/CD practice.",
         "Designed a custom AI-accelerated workflow using Claude Code with reusable skills, sub-agents, and custom MCP servers; automated scaffolding, JPA mapping and test generation across 20 modules, demonstrating AI awareness in software development.",
-        // Portfolio extras. They add to the resume and must never contradict it.
-        "Kept personal details like phone numbers hidden until both people agree, measured by a 7-stage mutual-consent Trust Ladder where each stage unlocks only on confirmation from both sides, by designing the trust scoring system behind it.",
-        "Closed real holes in my own authentication before launch, measured by account lockout bypasses, user enumeration leaks, and gaps between demo accounts and real users all found and fixed, by securing the API with Spring Security, JWT, Google OAuth 2.0, and role-based access control.",
-        "Cleared the dependency backlog without breaking the build, measured by 90 vulnerable dependency paths cut to 0 (6 critical, 46 high), by upgrading Spring Boot, the AWS SDK, and Twilio with no breaking changes.",
-        "Put one backend behind two clients, measured by a React Native and Expo iOS app shipped to TestFlight next to a React 19 and TypeScript web client on Vercel, by reusing the Spring Boot API unchanged and deploying it on Railway.",
       ],
     },
     {
@@ -198,15 +193,6 @@ const profile = {
         "Debugged a teammate's untested Java branch for a real-time watch-party feature at three privilege levels; closed 8 defects and restored a 126/126 suite from 6 never-failing tests.",
         "Shipped 20 or more pull requests through GitHub Actions CI/CD with lint and format checks on every push; built a Docker Compose stack that 3 or more teammates ran locally.",
         "Covered a frontend developer's absence by learning the codebase from handover notes; shipped 3 frontend tickets in 2 weeks and wrote up two fix options for the lead's decision.",
-        // Portfolio extras. They add to the resume and must never contradict it.
-        "Designed and shipped the translation request REST API, contract first, cutting server errors from 2.4% to 0.3%.",
-        "Built a Kafka consumer for content checks with retries and a dead letter topic, cutting videos never checked from 1.5% to under 0.05%.",
-        "Added a Redis cache to the ad-decision service to cut ad decision latency, with invalidation so a paused campaign stops showing.",
-        "Moved ad serving out of the main backend into its own service with 0 minutes of downtime, and cut rollback from 30 minutes to under 5.",
-        "Added a required column to a 3 million row PostgreSQL table with no downtime, using a batched backfill.",
-        "Added a rate limit on translation requests, taking queue backups from 3 incidents in one quarter to 0 in the next.",
-        "Rebuilt the GitHub Actions pipeline with caching and parallel tests, cutting the build from 18 minutes to 7.",
-        "Reviewed about 10 pull requests a week and took 2 interns and 1 new hire through their first production features.",
       ],
     },
     {
@@ -235,15 +221,6 @@ const profile = {
         "Built client web front ends in JavaScript, HTML, CSS, jQuery and AJAX from client-approved designs across 5 or more production sites; wired each screen to the REST APIs behind it.",
         "Containerized an application with Docker and ran Jenkins test jobs before 2 to 4 monthly releases; wrote unit and integration tests and rolled back a broken release by runbook.",
         "Closed roughly 5 to 15 bug tickets a month at 2nd and 3rd level support; reviewed teammates' pull requests and onboarded a junior developer on shared code across client sites.",
-        // Portfolio extras. They add to the resume and must never contradict it.
-        "Built REST APIs and SQL schemas for client projects: an online shop, a scan centre booking system, a college fee portal, and a government portal.",
-        "Designed slot booking for a scan centre so two people cannot take the same slot, taking double bookings from 9 a month to 0.",
-        "Traced a site outage on call to one report query that held every database connection, fixed it, and wrote the post incident note.",
-        "Found the cause of a Java service that froze during garbage collection and cut the pauses to 200 ms.",
-        "Closed a security hole that let one user read another user's record, then added an ownership check and a test to all 14 calls.",
-        "Wrote unit and integration tests for the booking rules, which caught 11 regressions before release over two quarters.",
-        "Traced and fixed a broken merge before a release in 3 working days, after the app would not start.",
-        "Wrote runbooks and API docs so Support could solve more problems without an engineer.",
       ],
     },
   ],
@@ -337,7 +314,7 @@ const profile = {
       degree: "Master's in Applied Computer Science",
       school: "Concordia University",
       website: "https://www.concordia.ca",
-      location: "Montreal, Canada",
+      location: "Canada",
       period: "Jan 2025 – Aug 2026",
       detail: "GPA: 3.32/4",
     },
@@ -373,7 +350,7 @@ const profile = {
      as you scroll, and this is a separate page. */
   deepWorkLink: { label: "Deep Work", href: "/deep-work/" },
 
-  currentStatus: "Master's in Applied Computer Science, Concordia University, Montreal — completed 2026",
+  currentStatus: "Master's in Applied Computer Science, Concordia University, Canada, completed 2026",
 
   coursework: [
     {
@@ -513,7 +490,7 @@ const profile = {
     travel: {
       intro: "I enjoy travelling and exploring new cultures and environments.",
       places: {
-        Canada: ["Vancouver", "Ottawa", "Toronto", "Quebec", "Montreal"],
+        Canada: ["Vancouver", "Ottawa", "Toronto", "Quebec"],
         India: [
           "Kerala",
           "Delhi",

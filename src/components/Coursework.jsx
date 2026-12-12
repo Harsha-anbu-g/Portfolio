@@ -177,7 +177,7 @@ export default function Coursework() {
               Completed 45 / 45 credits
             </p>
             <p style={{ fontSize: "0.8rem", color: "rgba(240,234,224,0.55)" }}>
-              Master of Applied Computer Science · Concordia University, Montreal
+              Master of Applied Computer Science · Concordia University, Canada
             </p>
           </div>
         </div>

@@ -91,7 +91,7 @@ export default {
       id: "s-team",
       title: "One dream since childhood",
       body: [
-        "Harshavardhan Anbu Gowri. Master's in computer science at Concordia, Montreal. As a child he wanted to be a scientist and invent something. Then software. Then, once he learned about mobile apps and startups, building an application became the dream.",
+        "Harshavardhan Anbu Gowri. Master's in computer science at Concordia University, Canada. As a child he wanted to be a scientist and invent something. Then software. Then, once he learned about mobile apps and startups, building an application became the dream.",
         "The problem was always the team. One person could not build a product like this. Then AI arrived, and the team problem was solved. He built Towinly alone: the iPhone app, the backend, the website, the tests.",
       ],
     },
