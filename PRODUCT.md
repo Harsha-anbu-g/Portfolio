@@ -52,6 +52,7 @@ Palette and fonts locked 2026-07-10 (owner: "I love the golden one"). Home page 
 - The hero photo fades into the dark band: to the left on laptops, upward on phones. Never a hard edge (owner, 2026-12-26).
 - Breakpoints are in `em`, so a visitor who enlarges the browser's text gets the phone layout before anything is cut.
 - Under 860px, long text folds behind one button (`ui/Fold.jsx`). Print unfolds everything (`print.css`).
+- The Trust Ladder is a staircase on laptops only. Below 1024px it is seven equal layers, step 1 on top; steps there looked upside down (owner, 2026-12-26).
 - Motion: the greeting and the edges of the trust staircase. Each runs once. The hero is otherwise still (owner's rule).
 - `/towinly/` and `/deep-work/` have their own styles. `src/index.css` holds only the base that the home page and `/towinly/` share.
 - History: the orange and dark look is at commit c847e27, the Paper & Gold layout before 2026-12-26 at 59cfc96.

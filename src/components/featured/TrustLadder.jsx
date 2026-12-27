@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { LADDER, LADDER_RULE } from "../../data/towinly/ladder";
 import { drawOnFirstView } from "../../lib/motion";
 
-/* The idea Towinly is built on, drawn as the staircase it is. The words come from the
-   app and are always visible; only the edges of the steps draw themselves, once. */
+/* The idea Towinly is built on: a staircase on laptops, plain layers on smaller screens.
+   The words come from the app and are always visible; only the staircase's edges draw
+   themselves, once. */
 export default function TrustLadder() {
   const stepsRef = useRef(null);
 

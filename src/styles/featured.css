@@ -155,46 +155,15 @@
   margin-top: 1.5rem;
 }
 
+/* Seven equal layers, in reading order. Laptops turn them into a staircase. */
 .ladder-steps li {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  /* The first step's width and what each next one adds, in percent. They end at 100. */
-  --first: 64;
-  --more: 6;
-  width: calc((var(--first) + var(--step) * var(--more)) * 1%);
-  padding: 0.6rem 1rem 0.7rem;
+  padding: 0.7rem 1rem 0.8rem;
   /* The last step is the darkest that still gives its number 4.5:1. */
   background: color-mix(in oklab, var(--card), var(--bronze) calc(var(--step) * 4%));
-}
-
-/* The edge of the staircase. On phones it is turned on its side: ::before runs down
-   each step, ::after covers the part that reaches past the step above. */
-.ladder-steps li::before,
-.ladder-steps li::after {
-  content: "";
-  position: absolute;
-  background: var(--bronze);
-  transition: transform 420ms var(--ease-out) calc(var(--step) * 80ms);
-}
-
-.ladder-steps li::before {
-  inset: 0 0 auto auto;
-  width: 2px;
-  height: 100%;
-  transform-origin: top;
-}
-
-.ladder-steps li::after {
-  inset: 0 0 auto auto;
-  width: calc(var(--more) * 100% / (var(--first) + var(--step) * var(--more)));
-  height: 2px;
-  transform-origin: left;
-}
-
-.ladder-steps li:first-child::after {
-  width: 100%;
 }
 
 .ladder-name {
@@ -225,13 +194,22 @@
   }
 
   .ladder-steps li {
-    width: auto;
     min-height: calc(11rem + var(--step) * 1.65rem);
     padding: 0.9rem 0.8rem 1rem;
   }
 
+  /* The edge of the staircase: ::before is the rise of a step, ::after its tread. */
+  .ladder-steps li::before,
+  .ladder-steps li::after {
+    content: "";
+    position: absolute;
+    background: var(--bronze);
+    transition: transform 420ms var(--ease-out) calc(var(--step) * 80ms);
+  }
+
   .ladder-steps li::before {
     inset: 0 auto auto 0;
+    width: 2px;
     height: 1.65rem;
     transform-origin: bottom;
   }
@@ -242,7 +220,8 @@
 
   .ladder-steps li::after {
     inset: 0 0 auto;
-    width: auto;
+    height: 2px;
+    transform-origin: left;
   }
 
   .ladder-name {
@@ -494,17 +473,5 @@
 
   .numbers dl {
     grid-template-columns: repeat(6, 1fr);
-  }
-}
-
-@media (max-width: 18em) {
-  .ladder-steps li {
-    --first: 82;
-    --more: 3;
-    padding-inline: 0.4rem;
-  }
-
-  .ladder-name {
-    gap: 0.25rem;
   }
 }
