@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import FeaturedProject from "./components/FeaturedProject";
@@ -10,25 +11,30 @@ import BeyondCode from "./components/BeyondCode";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import FadeIn from "./components/FadeIn";
+import { keepScrollPlace } from "./lib/scrollMemory";
 
 export default function App() {
+  useEffect(keepScrollPlace, []);
+
   return (
-    <div style={{ fontFamily: "'Poppins', sans-serif" }}>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <FeaturedProject />
-        <FadeIn><About /></FadeIn>
-        <FadeIn><Experience /></FadeIn>
-        <FadeIn><Skills /></FadeIn>
-        <FadeIn><Projects /></FadeIn>
-        <FadeIn><Coursework /></FadeIn>
-        <FadeIn><BeyondCode /></FadeIn>
-        <FadeIn><Contact /></FadeIn>
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Coursework />
+        <BeyondCode />
+        <Contact />
       </main>
       <Footer />
       <ScrollToTop />
-    </div>
+    </>
   );
 }

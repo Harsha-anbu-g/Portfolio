@@ -1,0 +1,171 @@
+/* Contact: the address first and large, the form beside it for whoever prefers one. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem var(--rail-gap);
+}
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.contact-email a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--cream);
+  font-family: var(--font-serif);
+  /* The vw limit only acts when a visitor has enlarged the text. */
+  font-size: min(clamp(1.3rem, 1.1rem + 0.7vw, 1.6rem), 6.6vw);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+.channels {
+  margin-top: 1.75rem;
+}
+
+.channels > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 48px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.channels dt {
+  display: flex;
+  align-items: center;
+  flex: 0 0 8.5rem;
+  gap: 0.65rem;
+  color: var(--cream-mute);
+  font-size: var(--fs-small);
+}
+
+.channels dt .icon {
+  color: var(--gold);
+}
+
+.channels dd {
+  flex: 1 1 8.5rem;
+  min-width: 0;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+
+.channels a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+/* ─── The form ─── */
+.contact-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--cream);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.field-optional {
+  color: var(--cream-mute);
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--radius);
+  background: var(--dark-raised);
+  color: var(--cream);
+  font: inherit;
+  transition: border-color 180ms ease;
+}
+
+.field input {
+  min-height: 48px;
+}
+
+.field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-end > p {
+  margin-top: 0.85rem;
+  color: var(--cream-mute);
+  font-size: var(--fs-small);
+}
+
+.form-handover {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--radius);
+  font-size: var(--fs-small);
+}
+
+.form-handover strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-email a:hover,
+  .channels a:hover {
+    color: var(--gold);
+  }
+
+  .field input:hover,
+  .field textarea:hover {
+    border-color: var(--cream-mute);
+  }
+}
+
+@media (min-width: 38.75em) {
+  .contact-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-subject,
+  .field-message,
+  .form-end {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64em) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}

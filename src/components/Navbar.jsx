@@ -1,118 +1,137 @@
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import profile from "../data/profile";
+import { useActiveSection } from "../lib/useActiveSection";
+import Icon from "./ui/Icon";
 
-const NAV_HEIGHT = 70;
+const NAV_HEIGHT = 68;
+const CONTACT_HREF = "#contact";
+const MENU_ID = "site-menu";
+/* From this width the links stand in the bar (see nav.css). */
+const LAPTOP_BAR = "(min-width: 64em)";
 
-/* Jakob: one-page sites mark the section in view. The section covering the
-   most viewport below the fixed bar is current; the hero counts so that no
-   link lights up while the top of the page dominates. */
-function sectionInView(sections) {
-  const viewportBottom = window.innerHeight;
-  return sections.reduce(
-    (best, section) => {
-      const rect = section.getBoundingClientRect();
-      const visible = Math.min(rect.bottom, viewportBottom) - Math.max(rect.top, NAV_HEIGHT);
-      return visible > best.visible ? { id: section.id, visible } : best;
-    },
-    { id: "", visible: 0 }
-  ).id;
+const pageLinks = profile.navLinks.filter((link) => link.href !== CONTACT_HREF);
+const contactLink = profile.navLinks.find((link) => link.href === CONTACT_HREF);
+
+/* Jakob: one-page sites mark the section in view. The hero is tracked so no link
+   lights up at the top, and the featured block counts as part of Projects. */
+const TRACKED_IDS = ["home", "featured", ...profile.navLinks.map((link) => link.href.slice(1))];
+const LINK_FOR_SECTION = { featured: "projects" };
+
+const DeepWorkLink = () => (
+  <a href={profile.deepWorkLink.href} className="nav-pill nav-pill-quiet">
+    <Icon name="lock" size={14} />
+    {profile.deepWorkLink.label}
+  </a>
+);
+
+/* Marks the link whose section is in view. */
+const currentProps = (href, activeId) => (activeId === href.slice(1) ? { "aria-current": "true" } : {});
+
+const LaptopLinks = ({ activeId }) => (
+  <ul className="nav-links">
+    {pageLinks.map((link) => (
+      <li key={link.href}>
+        <a href={link.href} className="nav-link" {...currentProps(link.href, activeId)}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+    <li className="nav-actions">
+      <DeepWorkLink />
+      <a href={contactLink.href} className="nav-pill nav-pill-main" {...currentProps(contactLink.href, activeId)}>
+        {contactLink.label}
+      </a>
+    </li>
+  </ul>
+);
+
+const PhoneMenu = ({ isOpen, activeId, onLinkClick }) => (
+  <div id={MENU_ID} className="nav-menu" hidden={!isOpen}>
+    <ul className="wrap">
+      {profile.navLinks.map((link) => (
+        <li key={link.href}>
+          <a
+            href={link.href}
+            className="nav-menu-link"
+            onClick={onLinkClick}
+            {...currentProps(link.href, activeId)}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li className="nav-menu-last">
+        <DeepWorkLink />
+      </li>
+    </ul>
+  </div>
+);
+
+/* Closes the phone menu on Escape, when a press or the focus lands outside it, and when
+   the window grows wide enough for the full bar. */
+function useMenuDismiss(isOpen, navRef, close) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") close({ returnFocus: true });
+    };
+    const onOutside = (event) => {
+      if (!navRef.current?.contains(event.target)) close({ returnFocus: false });
+    };
+    const onWiden = () => close({ returnFocus: false });
+    const laptopBar = window.matchMedia(LAPTOP_BAR);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
+    laptopBar.addEventListener("change", onWiden);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
+      laptopBar.removeEventListener("change", onWiden);
+    };
+  }, [isOpen, navRef, close]);
 }
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef(null);
+  const toggleRef = useRef(null);
+  const sectionId = useActiveSection(TRACKED_IDS, NAV_HEIGHT);
+  const activeId = LINK_FOR_SECTION[sectionId] ?? sectionId;
 
-  useEffect(() => {
-    const sections = ["#home", ...profile.navLinks.map((link) => link.href)]
-      .map((href) => document.querySelector(href))
-      .filter(Boolean);
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-      setActiveId(sectionInView(sections));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const closeMenu = useCallback(({ returnFocus }) => {
+    setIsOpen(false);
+    if (returnFocus) toggleRef.current?.focus();
   }, []);
+  useMenuDismiss(isOpen, navRef, closeMenu);
 
-  const linkProps = (href) =>
-    activeId === href.slice(1) ? { className: "active", "aria-current": "true" } : {};
+  const onLinkClick = () => closeMenu({ returnFocus: false });
 
   return (
-    <nav className={`clark-nav${scrolled ? " scrolled" : ""}`}>
-      <div className="clark-nav-inner">
-        <a href="#home" className="clark-logo">
-          Harsha<span>.</span>
+    <nav ref={navRef} className="nav on-dark" aria-label="Main">
+      <div className="wrap nav-bar">
+        <a href="#home" className="nav-logo" onClick={onLinkClick}>
+          Harsha<span aria-hidden="true">.</span>
         </a>
 
-        {/* Desktop links. They need about 1000px with the Deep Work button, so
-            the bar switches to the toggle below the lg breakpoint (1024px). */}
-        <ul className="clark-nav-links hidden lg:flex">
-          {profile.navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} {...linkProps(link.href)}>{link.label}</a>
-            </li>
-          ))}
-          <li>
-            <a href={profile.deepWorkLink.href} className="nav-button">
-              {profile.deepWorkLink.label}
-            </a>
-          </li>
-        </ul>
+        <LaptopLinks activeId={activeId} />
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          className="lg:hidden flex flex-col justify-center gap-1.5 p-3 min-h-11 min-w-11"
+          ref={toggleRef}
+          type="button"
+          className="nav-toggle"
+          aria-expanded={isOpen}
+          aria-controls={MENU_ID}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          onClick={() => setIsOpen(!isOpen)}
         >
-          <span
-            style={{
-              display: "block",
-              width: "22px",
-              height: "2px",
-              background: "#F0EAE0",
-              transition: "transform 0.3s",
-              transform: menuOpen ? "translateY(8px) rotate(45deg)" : "none",
-            }}
-          />
-          <span
-            style={{
-              display: "block",
-              width: "22px",
-              height: "2px",
-              background: "#F0EAE0",
-              opacity: menuOpen ? 0 : 1,
-              transition: "opacity 0.2s",
-            }}
-          />
-          <span
-            style={{
-              display: "block",
-              width: "22px",
-              height: "2px",
-              background: "#F0EAE0",
-              transition: "transform 0.3s",
-              transform: menuOpen ? "translateY(-8px) rotate(-45deg)" : "none",
-            }}
-          />
+          <span />
+          <span />
         </button>
       </div>
 
-      {menuOpen && (
-        <div className="clark-mobile-menu lg:hidden">
-          {profile.navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} {...linkProps(link.href)}>
-              {link.label}
-            </a>
-          ))}
-          <a href={profile.deepWorkLink.href} className="nav-button">
-            {profile.deepWorkLink.label}
-          </a>
-        </div>
-      )}
+      <PhoneMenu isOpen={isOpen} activeId={activeId} onLinkClick={onLinkClick} />
     </nav>
   );
 }

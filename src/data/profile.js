@@ -265,13 +265,20 @@ const profile = {
         title: "Everything AI in Towinly",
         sub: "The full case study: Ask AI, retrieval on pgvector, a 108-tool MCP server, agents and 11 tested safety layers",
       },
-      image: "/towin.webp",
+      /* The live home page, captured 2026-12-26 once its turtle had finished drawing itself
+         (allow ten seconds). Phones get a narrower view of it, so its words stay readable. */
+      image: {
+        src: "/projects/towinly-home.webp",
+        width: 1800,
+        height: 1140,
+        phone: { src: "/projects/towinly-home-phone.webp", width: 1200, height: 1024 },
+      },
     },
     {
-      title: "Quiz Studio — Role-Based Quiz Platform",
+      title: "Quiz Studio: Role-Based Quiz Platform",
       tech: ["React", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "REST APIs"],
       bullets: [
-        "Built Quiz Studio — a production-ready quiz platform with role-based access for Teachers and Students, using a React + Vite frontend and Spring Boot 3 backend, deployed live on Vercel and Railway.",
+        "Built Quiz Studio, a production-ready quiz platform with role-based access for Teachers and Students, using a React + Vite frontend and Spring Boot 3 backend, deployed live on Vercel and Railway.",
         "Secured all API endpoints with Spring Security and JWT, implementing a custom JwtAuthFilter, role-based access control (RBAC), and a guest login flow that issues scoped tokens without credentials.",
         "Designed a normalized PostgreSQL schema with a Many-to-Many quiz–question relationship and REST APIs for question CRUD and quiz management; a QuestionWrapper DTO strips correct answers from responses during exams.",
         "Implemented category and difficulty filtering for quiz generation with randomized question selection from PostgreSQL via Spring Data JPA.",
@@ -279,20 +286,30 @@ const profile = {
       ],
       github: "https://github.com/Harsha-anbu-g/Frontend-and-Backend-Quiz-App",
       live: "https://quiz-studio.vercel.app/",
-      image: "/quiz.webp",
+      image: {
+        src: "/projects/quiz-studio.webp",
+        width: 1200,
+        height: 800,
+        alt: "Quiz Studio's home page: \"Prepare. Then examine.\" above the question bank and the quiz builder",
+      },
     },
     {
       title: "Face Recognition Application",
       tech: ["Python", "OpenCV", "Deep Learning", "Flask"],
       bullets: [
-        "Built FaceVault — a real-time face recognition web app with dual AI model support: a custom CNN and InsightFace (ArcFace embeddings), switchable at runtime without restarting.",
+        "Built FaceVault, a real-time face recognition web app with dual AI model support: a custom CNN and InsightFace (ArcFace embeddings), switchable at runtime without restarting.",
         "Delivered live MJPEG camera feed with bounding boxes, confidence scores, and multi-frame consensus to reduce false positives.",
         "Implemented in-app face enrollment; InsightFace embedding index rebuilds automatically in the background with a live training status banner.",
         "Added SQLite-backed activity logging, CSV export, blur detection, and alignment guidance for production-quality reliability.",
       ],
       github: "https://github.com/Harsha-anbu-g/Face-Recognition-Application",
       live: null,
-      image: "/facevault.webp",
+      image: {
+        src: "/projects/facevault-camera.webp",
+        width: 1100,
+        height: 733,
+        alt: "FaceVault's camera view: a green box around a face, recognized as Harsha",
+      },
     },
     {
       title: "Distributed Book Review Analytics with MPI & Docker",
@@ -300,12 +317,22 @@ const profile = {
       bullets: [
         "Built a parallel analytics system to process ~3M book reviews across up to 10 Docker containers communicating over SSH via mpi4py.",
         "Implemented master–worker architecture: master splits row ranges and merges partial results; workers each read only their assigned CSV slice and compute local aggregates.",
-        "Designed four map-reduce queries — count filtering, user analytics, and top-K ranking — with near-linear speedup on row-level queries (Q4: 148s → 79s with 10 processes).",
+        "Designed four map-reduce queries (count filtering, user analytics, and top-K ranking) with near-linear speedup on row-level queries (Q4: 148s → 79s with 10 processes).",
         "Orchestrated the cluster with Docker Compose using a shared volume; identified I/O bottlenecks as the limiting factor for vectorized Pandas queries.",
       ],
       github: "https://github.com/Harsha-anbu-g/docker-mpi",
       live: null,
-      image: "/docker.webp",
+      /* Seconds per run on about 3 million rows, from results/q1..q4_times.csv in the
+         repository. Q1 and Q2 stay flat because reading the file is their limit. */
+      benchmark: {
+        processes: [4, 5, 6, 7, 8, 9, 10],
+        queries: [
+          { id: "Q1", label: "Count filtering, all ranks", seconds: [21, 24, 23, 22, 23, 23, 23] },
+          { id: "Q2", label: "Count filtering, master only", seconds: [26, 25, 24, 25, 22, 23, 22] },
+          { id: "Q3", label: "User analytics", seconds: [182, 146, 124, 127, 119, 117, 119] },
+          { id: "Q4", label: "Top-K ranking", seconds: [148, 113, 94, 98, 88, 100, 79] },
+        ],
+      },
     },
   ],
 
@@ -326,7 +353,7 @@ const profile = {
       detail: "First Class with Distinction · GPA: 8.51/10",
     },
     {
-      degree: "Higher Secondary — Maths & Computer Science",
+      degree: "Higher Secondary, Maths & Computer Science",
       school: "Maharishi International Residential School",
       website: "https://www.maharishiirschennai.com/",
       location: "Kanchipuram, India",
@@ -530,12 +557,12 @@ const profile = {
     ],
     funDetail: "Black coffee. Always.",
     contentCreation:
-      "I also enjoy social media content creation — sharing travel, fitness, and student life along the way.",
+      "I also enjoy social media content creation, sharing travel, fitness, and student life along the way.",
   },
 
   certifications: [
     {
-      name: "AWS Certified Developer – Associate",
+      name: "AWS Certified Developer\u00a0– Associate",
       status: "completed",
       badge: "/aws-developer-associate.png",
     },

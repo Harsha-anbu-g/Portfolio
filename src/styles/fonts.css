@@ -1,0 +1,93 @@
+/* The two typefaces, served from this site. Latin only: that is all the page uses. */
+@font-face {
+  font-family: "Lora Variable";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/lora/files/lora-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lora Variable";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/lora/files/lora-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-600-normal.woff2") format("woff2");
+}
+
+/* Stand-ins for the moment before the files arrive: system fonts scaled to the same
+   widths, measured on this page's own text, so nothing moves when they are swapped. */
+@font-face {
+  font-family: "Poppins Fallback";
+  font-weight: 400 500;
+  src: local("Arial");
+  size-adjust: 111.2%;
+  ascent-override: 94.4%;
+  descent-override: 31.5%;
+  line-gap-override: 9%;
+}
+
+@font-face {
+  font-family: "Poppins Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 105.2%;
+  ascent-override: 99.8%;
+  descent-override: 33.3%;
+  line-gap-override: 9.5%;
+}
+
+@font-face {
+  font-family: "Lora Fallback";
+  font-weight: 400 500;
+  src: local("Georgia");
+  size-adjust: 104.9%;
+  ascent-override: 95.9%;
+  descent-override: 25.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lora Fallback";
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 91.6%;
+  ascent-override: 109.8%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lora Fallback";
+  font-style: italic;
+  font-weight: 600 700;
+  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic");
+  size-adjust: 84.4%;
+  ascent-override: 119.2%;
+  descent-override: 32.2%;
+  line-gap-override: 0%;
+}

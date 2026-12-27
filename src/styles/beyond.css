@@ -1,0 +1,321 @@
+/* Beyond Code: the books and the notebook first, the rest as four short columns. */
+.beyond-lead,
+.beyond-rest {
+  display: grid;
+  gap: 2.75rem var(--rail-gap);
+}
+
+.beyond-rest {
+  margin-top: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+}
+
+.topic h3 {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.topic p {
+  max-width: 38rem;
+}
+
+.topic p + p {
+  margin-top: 0.75rem;
+}
+
+/* "Fluent: English, Tamil", one line per group. */
+.topic dl {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.topic p + dl {
+  margin-top: 0.85rem;
+}
+
+.topic dt,
+.topic dd {
+  display: inline;
+}
+
+.topic dt {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.topic dt::after {
+  content: ": ";
+}
+
+.topic .text-link {
+  margin-top: 0.5rem;
+}
+
+/* ─── The pile of books ─── */
+.book-stack {
+  margin-block: 1.75rem 1.25rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.book {
+  --spine: #4a3f2c;
+  --on-spine: #f0eae0;
+  --size: 92%;
+  --shift: 2%;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: var(--size);
+  margin-left: var(--shift);
+  padding: 0.7rem 1.75rem 0.75rem;
+  border-radius: 3px;
+  background: var(--spine);
+  color: var(--on-spine);
+  line-height: 1.35;
+  transition: transform 220ms var(--ease-out);
+}
+
+/* The two raised bands every hardback has near the ends of its spine. */
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 0 0.7rem;
+  border-inline: 2px solid currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.book + .book {
+  margin-top: 2px;
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.book-author {
+  font-size: 0.875rem;
+}
+
+.book-now {
+  order: -1;
+  flex-basis: 100%;
+  color: var(--gold);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.book:nth-child(1) {
+  --spine: #221e16;
+  --size: 80%;
+  --shift: 7%;
+}
+
+.book:nth-child(2) {
+  --spine: #cdbe9c;
+  --on-spine: #221e16;
+  --size: 76%;
+  --shift: 11%;
+}
+
+.book:nth-child(3) {
+  --spine: #6b5420;
+  --size: 72%;
+  --shift: 6%;
+}
+
+.book:nth-child(4) {
+  --spine: #e7dcc5;
+  --on-spine: #221e16;
+  --size: 88%;
+  --shift: 4%;
+}
+
+.book:nth-child(5) {
+  --spine: #3a342a;
+  --size: 94%;
+  --shift: 5%;
+}
+
+.book:nth-child(6) {
+  --spine: #5b4a22;
+  --size: 100%;
+  --shift: 0%;
+}
+
+.book:nth-child(7) {
+  --spine: #cdbe9c;
+  --on-spine: #221e16;
+  --size: 84%;
+  --shift: 9%;
+}
+
+.book:nth-child(8) {
+  --size: 95%;
+  --shift: 2%;
+}
+
+/* ─── The notebook ─── */
+.journal-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  cursor: zoom-in;
+}
+
+.journal-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 0 40%;
+}
+
+.journal-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.photo-dialog {
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 180ms ease, transform 220ms var(--ease-out), overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+.photo-dialog[open] {
+  opacity: 1;
+  transform: none;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.photo-dialog::backdrop {
+  background: rgba(12, 10, 7, 0.88);
+}
+
+.photo-dialog img {
+  width: auto;
+  max-width: 92vw;
+  height: auto;
+  max-height: 86dvh;
+  border-radius: var(--radius);
+}
+
+.photo-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+/* The page behind the photo holds still. */
+html:has(.photo-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ─── The last word ─── */
+.beyond-closing {
+  display: grid;
+  gap: 1rem var(--rail-gap);
+  justify-items: start;
+  align-items: center;
+  margin-top: clamp(3rem, 2.25rem + 3vw, 4.5rem);
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.beyond-coffee {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book:hover {
+    transform: translateX(10px);
+  }
+
+  .journal-photo:hover .journal-hint {
+    background: #3a342a;
+  }
+}
+
+@media (min-width: 38.75em) {
+  .beyond-rest {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 38.75em) and (max-width: 53.6875em) {
+  .journal-photo img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 53.75em) {
+  .beyond-lead {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .beyond-closing {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+@media (min-width: 64em) {
+  .beyond-rest {
+    grid-template-columns: 1.35fr 1.35fr 1fr 1fr;
+    column-gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+}
+
+@media (max-width: 34.9375em) {
+  .book {
+    width: max(var(--size), 86%);
+    padding-inline: 1.5rem;
+  }
+}

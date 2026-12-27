@@ -1,0 +1,260 @@
+/* Buttons, links, chips and icons. Every press target is at least 44px tall. */
+:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.6rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-line {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-cream {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.on-dark .btn-line {
+  border-color: var(--line-dark-strong);
+  color: var(--cream);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* A plain text link. The line under it is always there, so it never relies on colour. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+/* A link inside a line of text keeps the line's height; its press area reaches past it. */
+.org-link::before,
+.hero-role a::before {
+  content: "";
+  position: absolute;
+  inset: -11px -4px;
+}
+
+.on-dark .text-link {
+  color: var(--cream);
+  text-decoration-color: rgba(201, 162, 39, 0.65);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* An address and its two accounts (see ui/SiteLinks.jsx): one line where they fit,
+   otherwise the address on the first and the accounts together on the second. */
+.site-links {
+  container-type: inline-size;
+}
+
+.site-links > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.25rem;
+  justify-items: start;
+}
+
+.site-links a:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 18em) {
+  .site-links > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (min-width: 24.5rem) {
+  .site-links > div {
+    display: flex;
+  }
+}
+
+/* The one label device: a small gold pill for the odd one out. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(156, 122, 42, 0.42);
+  border-radius: var(--radius-pill);
+  background: rgba(156, 122, 42, 0.09);
+  color: var(--gold-text);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* A row of icon links. Each press area is 44px; the row is pulled left so the first
+   icon, not its empty margin, sits on the page's left edge. */
+.icon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: -12px;
+}
+
+.icon-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cream-mute);
+  transition: color 180ms ease;
+}
+
+/* The show-more button of a folded text. Only phones fold (see ui/Fold.jsx). */
+.fold-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 53.75em) {
+  .fold-button {
+    display: none;
+  }
+}
+
+@media (max-width: 53.6875em) {
+  .fold[data-open="false"] .fold-extra {
+    display: none;
+  }
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--line-dark-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out);
+}
+
+.copy-button:active {
+  transform: scale(0.97);
+}
+
+.top-button {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: var(--z-top-button);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 160ms var(--ease-out);
+}
+
+.top-button:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ink:hover,
+  .top-button:hover {
+    background: #3a342a;
+  }
+
+  .btn-line:hover {
+    border-color: var(--ink);
+    background: rgba(34, 30, 22, 0.05);
+  }
+
+  .btn-cream:hover {
+    background: #fff;
+  }
+
+  .on-dark .btn-line:hover,
+  .copy-button:hover {
+    border-color: var(--cream);
+    background: rgba(240, 234, 224, 0.07);
+  }
+
+  .text-link:hover {
+    color: var(--gold-text);
+    text-decoration-color: currentColor;
+  }
+
+  .on-dark .text-link:hover,
+  .icon-links a:hover {
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 34.9375em) {
+  .btn-row .btn {
+    flex: 1 1 100%;
+  }
+}

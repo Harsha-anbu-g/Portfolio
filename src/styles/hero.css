@@ -1,0 +1,198 @@
+/* The hero stays still by the owner's rule: same words, same photo, no movement. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--nav-height);
+  overflow: hidden;
+}
+
+.hero-inner {
+  padding-block: clamp(1.75rem, 5svh, 3rem) 1.75rem;
+}
+
+.hero-greeting {
+  min-height: 1.7em;
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.hero-greeting span {
+  display: inline-block;
+  transition: opacity 260ms ease;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.hero h1 {
+  margin-top: 0.35rem;
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  color: var(--gold);
+}
+
+.hero-role {
+  margin-top: 1rem;
+  color: var(--cream);
+  font-size: clamp(1.05rem, 0.95rem + 0.55vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.hero-role a {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: color 180ms ease;
+}
+
+.hero-degree {
+  margin-top: 0.3rem;
+  color: var(--cream-mute);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+}
+
+.hero-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.hero-actions {
+  margin-top: clamp(1.5rem, 3.5svh, 2.25rem);
+}
+
+.hero-links {
+  margin-top: 1rem;
+}
+
+.hero-photo {
+  position: relative;
+  /* Grows into the space left on a tall screen; never so flat that it cuts the face. */
+  flex: 1 0 max(15rem, 46vw);
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.hero-photo::before,
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Warms the cool wall behind the portrait until it matches the paper below. */
+.hero-photo::before {
+  z-index: 1;
+  background: #f6efdf;
+  mix-blend-mode: multiply;
+}
+
+/* The photo grows out of the dark band beside it. The steps ease in and out, so the
+   fade has no visible start or end. On phones it runs down from the band above. */
+.hero-photo::after {
+  --fade-to: to bottom;
+  --fade-length: 34%;
+  z-index: 2;
+  background: linear-gradient(
+    var(--fade-to),
+    var(--dark) 0%,
+    rgb(32 28 21 / 0.92) calc(var(--fade-length) * 0.16),
+    rgb(32 28 21 / 0.74) calc(var(--fade-length) * 0.34),
+    rgb(32 28 21 / 0.48) calc(var(--fade-length) * 0.53),
+    rgb(32 28 21 / 0.22) calc(var(--fade-length) * 0.73),
+    rgb(32 28 21 / 0.06) calc(var(--fade-length) * 0.9),
+    rgb(32 28 21 / 0) var(--fade-length)
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-role a:hover {
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 53.6875em) {
+  .hero-actions .btn {
+    flex: 1 1 0;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 53.75em) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    min-height: min(100svh, 60rem);
+  }
+
+  .hero-inner {
+    padding-block: 4rem;
+  }
+
+  .hero-copy {
+    width: 56%;
+  }
+
+  /* The surname stays on one line at every width beside the photo. */
+  .hero h1 {
+    font-size: min(var(--fs-h1), 5.2vw);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 42%;
+  }
+
+  .hero-photo img {
+    object-position: 50% 0;
+  }
+
+  .hero-photo::after {
+    --fade-to: to right;
+    --fade-length: 46%;
+  }
+}
+
+@media (max-width: 18em) {
+  .hero-actions .btn {
+    flex-basis: 100%;
+  }
+}

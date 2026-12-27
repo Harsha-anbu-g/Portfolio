@@ -1,0 +1,274 @@
+/* The benchmark chart in More Projects. The lead line is bronze, the rest stay grey.
+   A narrow plot is taller, so the names beside the two lower lines never meet. */
+.bench {
+  --context: #8b8170;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 0.95rem 1.1rem 0.85rem;
+  color: var(--ink-mute);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+
+.bench figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.bench figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bench-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0.95rem 0.6rem 0 2.1rem;
+}
+
+.bench-plot {
+  position: relative;
+  flex: 1;
+  min-height: 11rem;
+  touch-action: pan-y;
+}
+
+.bench-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bench-line {
+  fill: none;
+  stroke: var(--context);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bench-line.is-lead {
+  stroke: var(--bronze);
+  stroke-width: 3;
+}
+
+.bench-tick {
+  position: absolute;
+  left: -2.1rem;
+  width: calc(100% + 2.1rem);
+  height: 0;
+  line-height: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-tick::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 2.1rem;
+  height: 1px;
+  background: var(--line);
+}
+
+.bench-cursor {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.bench-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--context);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+.bench-dot.is-lead {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: var(--bronze);
+}
+
+.bench-name {
+  position: absolute;
+  padding-inline: 0.3rem;
+  background: var(--card);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bench-name[data-place$="end"] {
+  right: 0.5rem;
+}
+
+.bench-name[data-place$="start"] {
+  left: 0.5rem;
+}
+
+.bench-name[data-place^="above"] {
+  transform: translateY(calc(-100% - 0.4rem));
+}
+
+.bench-name[data-place^="below"] {
+  transform: translateY(0.4rem);
+}
+
+.bench-name.is-lead,
+.bench-readout .is-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The slider doubles as the axis: its thumb travels exactly the width of the plot. */
+.bench-axis {
+  --thumb: 20px;
+  margin-top: 0.25rem;
+}
+
+.bench-axis input {
+  display: block;
+  width: calc(100% + var(--thumb));
+  /* 44px to press, 28px in the layout. */
+  height: 44px;
+  margin: -8px calc(var(--thumb) / -2);
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.bench-axis input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.bench-axis input::-moz-range-track {
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.bench-axis input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc(1px - var(--thumb) / 2);
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+  appearance: none;
+}
+
+.bench-axis input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* The ring goes on the thumb: around the whole slider it would cross the numbers. */
+.bench-axis input:focus-visible {
+  outline: none;
+}
+
+.bench-axis input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold-text);
+}
+
+.bench-axis input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold-text);
+}
+
+/* Under a finger only the thumb drags, so scrolling past the chart cannot move it. */
+@media (pointer: coarse) {
+  .bench-axis {
+    --thumb: 28px;
+  }
+
+  .bench-axis input {
+    pointer-events: none;
+  }
+
+  .bench-axis input::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  .bench-axis input::-moz-range-thumb {
+    pointer-events: auto;
+  }
+}
+
+.bench-counts {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: -0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-counts span {
+  display: flex;
+  justify-content: center;
+  width: 1.5rem;
+  white-space: nowrap;
+}
+
+.bench-counts .is-selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bench-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  margin-top: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-moved-label {
+  display: none;
+}
+
+/* Only a phone with enlarged text is this narrow, counted in letters. */
+@container (max-width: 15em) {
+  .bench-label {
+    display: none;
+  }
+
+  .bench-moved-label {
+    display: inline;
+  }
+
+  .bench-readout > * {
+    flex-basis: 100%;
+  }
+}
+
+.bench-readout b {
+  font-weight: 600;
+}
+
+.bench-readout > :first-child {
+  flex-basis: 100%;
+}
+
+@media (min-width: 64em) {
+  .bench-plot {
+    min-height: 7rem;
+  }
+
+  .bench-readout > :first-child {
+    flex-basis: auto;
+  }
+}

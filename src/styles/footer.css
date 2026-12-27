@@ -1,0 +1,48 @@
+/* The footer carries on from the dark contact band, so a hairline is all it needs. */
+.footer-inner {
+  display: grid;
+  gap: 1.25rem var(--rail-gap);
+  padding-block: 2.25rem 2rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer-name {
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-name span {
+  color: var(--gold);
+}
+
+.footer-about {
+  max-width: 34rem;
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+}
+
+.footer-rights {
+  color: var(--cream-mute);
+  font-size: 0.875rem;
+}
+
+/* The way back to the top floats over this corner, so the last line steps aside. */
+@media (max-width: 53.6875em) {
+  .footer-rights {
+    padding-right: 3.75rem;
+  }
+}
+
+@media (min-width: 53.75em) {
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .footer-rights {
+    grid-column: 1 / -1;
+  }
+}

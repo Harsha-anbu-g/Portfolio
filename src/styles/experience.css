@@ -1,0 +1,135 @@
+/* Experience: who and when in the rail, what was done beside it. */
+.entry {
+  padding-block: clamp(1.6rem, 1.35rem + 1.1vw, 2.35rem);
+  border-top: 1px solid var(--line);
+}
+
+.entry h3,
+.entry header h4 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.entry .chip {
+  margin-bottom: 0.75rem;
+}
+
+.entry-org {
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.entry-facts {
+  color: var(--ink-mute);
+  font-size: var(--fs-small);
+}
+
+.org-link {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 180ms ease;
+}
+
+.entry .site-links {
+  margin-top: 0.25rem;
+}
+
+.job-bullets {
+  font-size: var(--fs-small);
+}
+
+.job-bullets li {
+  position: relative;
+  max-width: 47rem;
+  padding-left: 1.35rem;
+  color: var(--ink-mute);
+}
+
+.job-bullets li + li {
+  margin-top: 0.75rem;
+}
+
+.job-bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 7px;
+  height: 2px;
+  background: var(--bronze);
+}
+
+.job-lead {
+  color: var(--ink);
+}
+
+.entry .fold-button {
+  margin-left: 1.35rem;
+}
+
+/* ─── Education and certificates ─── */
+.schools li + li {
+  margin-top: 1.1rem;
+}
+
+.schools h4,
+.certificates h4 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.schools p {
+  color: var(--ink-mute);
+  font-size: var(--fs-small);
+}
+
+.certificates {
+  display: grid;
+  align-items: baseline;
+  gap: 0.9rem 2rem;
+}
+
+.certificates li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .org-link:hover {
+    color: var(--gold-text);
+  }
+}
+
+@media (max-width: 53.6875em) {
+  .entry-facts span:not(:last-child)::after {
+    content: " · ";
+  }
+}
+
+@media (min-width: 38.75em) {
+  .certificates {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 53.75em) {
+  .entry-facts span {
+    display: block;
+  }
+
+  .schools li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
+    gap: 0 1.5rem;
+  }
+}

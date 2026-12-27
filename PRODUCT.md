@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-Recruiters, hiring managers, and engineers evaluating Harsha (Harshavardhan Anbuchezhian Gowri) for full-stack roles in Canada. They skim on desktop or mobile, usually arriving from his resume, LinkedIn, or GitHub, and decide within a minute whether to dig into projects or reach out.
+Recruiters, hiring managers, and engineers evaluating Harsha (Harshavardhan Anbuchezhian Gowri) for software engineer roles in Canada. They skim on desktop or mobile, usually arriving from his resume, LinkedIn, or GitHub, and decide within a minute whether to dig into projects or reach out.
 
 ## Product Purpose
 
@@ -24,24 +24,34 @@ Disciplined, warm, hands-on. Professional engineer first, with a genuine persona
 
 ## Design Principles
 
-- The live design is the base — evolve sections to match the existing grammar (ghost headings, orange accent, Poppins, flat panels, tag chips) rather than inventing new visual worlds.
+- The live design is the base. New sections follow the visual system below; they do not bring a new look.
 - Content is data-driven from `src/data/profile.js`; components render it. Never hardcode resume facts in components.
 - Every section earns its place for a recruiter; personal content (Beyond Code) humanizes but stays tidy and scannable.
 - Fast and mobile-solid: the owner reviews every change on localhost before it ships; mobile tap targets and performance have been deliberately tuned.
 
 ## Accessibility & Inclusion
 
-- Keep text contrast ≥ 4.5:1 (small gold text on paper uses deep gold #8A6D1B; brighter golds are for large text, graphics, and dark bands only).
-- Respect `prefers-reduced-motion` for any new animation; existing reveals are subtle fades.
-- All icon-only links carry `aria-label`s.
+- Text contrast is 4.5:1 or better on every background. `src/styles/tokens.css` says which gold goes where.
+- Press targets are at least 44px tall, except links inside a sentence.
+- Every animation stops for `prefers-reduced-motion`. Content never waits for a script or an animation to become visible.
+- Icon-only links and buttons carry an `aria-label`. Pictures have alt text that says what they show.
 
-## Visual system (summary) — "Paper & Gold" (locked 2026-07-10, owner: "I love the golden one")
+## Visual system: Paper & Gold
 
-- Fonts: Lora (serif display — headings, hero name w/ italic gold accent) + Poppins (body). Single theme; NO dark/light mode toggle.
-- Palette: paper #FAF7F1 / alt #F3EEE4 / cards #FFFDF9; warm ink #221E16; golds — bronze #9C7A2A (graphics on paper), deep #8A6D1B (small text on paper), classic #C9A227 (accents on dark bands).
-- Dark-ink bands: HERO, Skills, Coursework, Contact + Footer are dark #201C15 with #C9A227 gold, cream #F0EAE0 text, and #2A251C card surfaces; navbar is permanently dark. Paper sections between them (About, Experience, Featured, Projects, Beyond Code).
-- Buttons: primary actions are INK-filled pills (#221E16 bg / #FAF7F1 text) on paper; CREAM-filled (#F0EAE0 bg / #201C15 text) on the dark hero. Gold is never a large button fill (owner rejected mustard fills).
-- Section grammar: `.clark-section` + `.ghost-heading` watermark + `.section-label` (uppercase deep gold) + serif `.section-title`.
-- Cards/panels: near-flat, 1px hairline borders rgba(34,30,22,0.06–0.14), 4–12px radii, hover = translateY(-2px) + gold border tint.
-- Tags/chips: small, bordered, quiet; gold-tinted on paper.
-- History: previous orange/dark identity preserved at commit c847e27; golden adopted at 519e981→8c65151 after owner approval.
+Palette and fonts locked 2026-07-10 (owner: "I love the golden one"). Home page layout rebuilt 2026-12-26.
+
+- Fonts: Lora for headings and the hero name (first name in gold italic), Poppins for everything else, both served from the site (`src/styles/fonts.css`). One theme, no dark or light switch.
+- Colours, type sizes and spacing: `src/styles/tokens.css` is the record. On paper, gold words use `--gold-text` and gold graphics use `--bronze`. `--gold` is for the dark bands.
+- Dark bands: Hero, Skills, Coursework, Contact and Footer, and the menu everywhere. The sections between them are paper.
+- Buttons: ink-filled pills on paper, cream-filled pills on the dark bands, an outline for the second choice. Gold is never a large button fill (owner rejected mustard fills).
+- Page frame: one container shared by the menu and every section, and one heading style (`SectionHead`). No watermark words, no small capital label above a heading.
+- The rail: Experience, Skills and Coursework hang from a narrow left column (who, when, which) with the detail on the right (`.rail` in `layout.css`).
+- Hairlines and space separate things. Boxes are the exception: the ink-filled Why Towinly card (owner's request) and the benchmark chart.
+- One label device, the gold `.chip`: Featured Project, Featured above, Own product.
+- Pictures are real: product screens, and a chart drawn from the benchmark's result files.
+- The hero photo fades into the dark band: to the left on laptops, upward on phones. Never a hard edge (owner, 2026-12-26).
+- Breakpoints are in `em`, so a visitor who enlarges the browser's text gets the phone layout before anything is cut.
+- Under 860px, long text folds behind one button (`ui/Fold.jsx`). Print unfolds everything (`print.css`).
+- Motion: the greeting and the edges of the trust staircase. Each runs once. The hero is otherwise still (owner's rule).
+- `/towinly/` and `/deep-work/` have their own styles. `src/index.css` holds only the base that the home page and `/towinly/` share.
+- History: the orange and dark look is at commit c847e27, the Paper & Gold layout before 2026-12-26 at 59cfc96.

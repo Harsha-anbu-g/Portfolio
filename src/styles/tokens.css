@@ -1,0 +1,60 @@
+/* Paper & Gold tokens for the home page. /towinly/ and /deep-work/ keep their own.
+   Contrast was measured on every background a colour is used on. */
+:root {
+  /* Type */
+  --font-sans: "Poppins", "Poppins Fallback", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora Variable", "Lora Fallback", Georgia, "Times New Roman", serif;
+
+  --fs-meta: 0.8125rem;
+  --fs-small: 0.9375rem;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.2rem, 1.05rem + 0.65vw, 1.5rem);
+  --fs-h3: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  /* The vw limits only act when a visitor has enlarged the text. */
+  --fs-h2: min(clamp(2rem, 1.45rem + 2.1vw, 3rem), 10.5vw);
+  --fs-h1: min(clamp(2.25rem, 1.1rem + 4.1vw, 4.1rem), 11.5vw);
+
+  /* Paper */
+  --paper: #faf7f1;
+  --paper-alt: #f3eee4;
+  --card: #fffdf9;
+  --ink: #221e16;
+  --ink-soft: #4a443a;
+  --ink-mute: #675f51;
+  --line: rgba(34, 30, 22, 0.14);
+  --line-strong: rgba(34, 30, 22, 0.3);
+
+  /* Dark bands */
+  --dark: #201c15;
+  --dark-raised: #2a251c;
+  --cream: #f0eae0;
+  --cream-soft: rgba(240, 234, 224, 0.82);
+  --cream-mute: rgba(240, 234, 224, 0.66);
+  --line-dark: rgba(240, 234, 224, 0.16);
+  --line-dark-strong: rgba(240, 234, 224, 0.38);
+
+  /* Gold. --gold is for dark bands, --bronze for graphics on paper, and
+     --gold-text for words on paper: 5.3:1 or better on all three papers. */
+  --gold: #c9a227;
+  --bronze: #9c7a2a;
+  --gold-text: #785e14;
+
+  /* Space */
+  --gutter: clamp(20px, 5vw, 72px);
+  --page: 1160px;
+  --rail: 17.5rem;
+  --rail-gap: clamp(2rem, 5vw, 5rem);
+  --section-y: clamp(3.25rem, 2.4rem + 3.6vw, 6rem);
+  --nav-height: 68px;
+
+  /* Shape and motion */
+  --radius: 10px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-stage: 0 1px 2px rgba(34, 30, 22, 0.08), 0 18px 40px -12px rgba(34, 30, 22, 0.28);
+
+  /* Layers */
+  --z-top-button: 40;
+  --z-nav: 50;
+  --z-skip: 60;
+}

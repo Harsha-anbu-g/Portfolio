@@ -1,32 +1,45 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import Icon from "./ui/Icon";
 
+/* Smaller movements than this are a resting finger, not a change of direction. */
+const MIN_MOVE = 6;
+const END_ZONE = 160;
+
+/* Smooth or instant is decided by the page's own scroll-behavior, which follows the
+   visitor's reduced-motion setting. */
+const scrollToTop = () => {
+  window.scrollTo({ top: 0 });
+  /* The button goes away at the top, so the keyboard focus moves there with the page. */
+  document.getElementById("main")?.focus({ preventScroll: true });
+};
+
+const isNearPageEnd = () =>
+  window.scrollY + window.innerHeight > document.documentElement.scrollHeight - END_ZONE;
+
+/* Appears when it is likely to be wanted, on the way back up or at the end of the page,
+   and stays out of the way of anyone reading down. */
 export default function ScrollToTop() {
-  const [show, setShow] = useState(false);
+  const [isShown, setIsShown] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll);
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const moved = window.scrollY - lastY;
+      if (Math.abs(moved) < MIN_MOVE) return;
+      lastY = window.scrollY;
+      setIsShown(window.scrollY > window.innerHeight && (moved < 0 || isNearPageEnd()));
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!show) return null;
+  if (!isShown) return null;
 
   return (
-    <button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label="Back to top"
-      className="scroll-top-btn"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-5 w-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
-      </svg>
+    <button type="button" className="top-button" onClick={scrollToTop} aria-label="Back to top">
+      <Icon name="arrowUp" size={20} />
     </button>
   );
 }

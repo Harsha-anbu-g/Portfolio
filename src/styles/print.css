@@ -1,0 +1,103 @@
+/* On paper: dark ink on white, everything unfolded, nothing that only works on a screen.
+   Browsers without ::details-content print closed details closed. */
+@media print {
+  :root {
+    --dark: #fff;
+    --dark-raised: #fff;
+    --paper: #fff;
+    --paper-alt: #fff;
+    --card: #fff;
+    --cream: #221e16;
+    --cream-soft: #4a443a;
+    --cream-mute: #675f51;
+    --line-dark: rgba(34, 30, 22, 0.14);
+    --line-dark-strong: rgba(34, 30, 22, 0.3);
+    --gold: #785e14;
+    --section-y: 1.5rem;
+  }
+
+  html {
+    font-size: 11px;
+  }
+
+  .nav,
+  .skip-link,
+  .top-button,
+  .hero-status,
+  .hero-actions,
+  .hero-photo,
+  .stage,
+  .featured-more,
+  .fold-button,
+  .copy-button,
+  .contact-form,
+  .journal-photo,
+  .photo-dialog,
+  summary .icon {
+    display: none;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .hero-copy {
+    width: auto;
+  }
+
+  /* Opens everything that folds, whether or not the reader opened it first. */
+  .fold[data-open="false"] .fold-extra {
+    display: revert;
+  }
+
+  details::details-content {
+    content-visibility: visible;
+    height: auto;
+  }
+
+  .ladder-steps li::before,
+  .ladder-steps li::after {
+    transform: none;
+  }
+
+  .why {
+    border: 1px solid var(--line-strong);
+    background: none;
+    color: var(--ink-soft);
+  }
+
+  .why strong {
+    color: var(--ink);
+  }
+
+  /* Browsers leave dark fills out, so the light words on them turn dark. */
+  .btn-ink,
+  .book {
+    background: none;
+    color: var(--ink);
+  }
+
+  .btn-ink {
+    border-color: var(--line-strong);
+  }
+
+  .entry,
+  .project,
+  .book,
+  .semester {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  /* An address on paper is only useful when it can be read. */
+  .project .link-row a[href*="github"]::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+  }
+}

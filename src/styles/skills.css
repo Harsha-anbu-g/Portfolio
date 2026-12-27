@@ -1,0 +1,60 @@
+/* Skills: one table. The core skills are set large, the full list reads as text. */
+.skill-row {
+  row-gap: 0.25rem;
+  align-items: baseline;
+  padding-block: clamp(0.8rem, 0.7rem + 0.35vw, 1.05rem);
+  border-top: 1px solid var(--line-dark);
+}
+
+.skill-row h3 {
+  color: var(--gold);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+/* Every item carries its dot in front, and the list is shifted left by exactly one dot
+   and clipped there. So no line starts or ends with a stray one. */
+.skill-list {
+  --dot: 1.3em;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: calc(50rem + var(--dot));
+  margin-left: calc(var(--dot) * -1);
+  line-height: 1.7;
+  clip-path: inset(0 0 0 var(--dot));
+}
+
+/* The room for the dot is the item's own, so a long name's second line lines up with its first. */
+.skill-list li {
+  padding-left: var(--dot);
+}
+
+.skill-list li::before {
+  /* The second line keeps screen readers from reading the dot, where it is understood. */
+  content: "·";
+  content: "·" / "";
+  display: inline-block;
+  width: var(--dot);
+  margin-left: calc(var(--dot) * -1);
+  color: var(--cream-mute);
+  font-weight: 400;
+  text-align: center;
+}
+
+.skill-list .is-core {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.skill-list-core {
+  --dot: 0.9em;
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.15rem + 1.25vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.skill-list-core li::before {
+  color: var(--gold);
+}

@@ -1,0 +1,205 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-nav);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: none;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cream-soft);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.nav-link[aria-current] {
+  color: var(--cream);
+}
+
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nav-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.35rem 1.05rem;
+  border: 1.5px solid var(--line-dark-strong);
+  border-radius: var(--radius-pill);
+  color: var(--cream);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out);
+}
+
+/* The pill is 38px tall in the bar, so the press area reaches a little past it. */
+.nav-pill::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+
+.nav-pill:active {
+  transform: scale(0.97);
+}
+
+.nav-pill-main {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: grid;
+  gap: 7px;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -13px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--cream);
+  transition: transform 200ms var(--ease-out);
+}
+
+.nav-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+.nav-menu {
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
+  border-top: 1px solid var(--line-dark);
+  padding-block: 0.5rem 1.5rem;
+  background: var(--dark);
+  transition: opacity 180ms ease, transform 200ms var(--ease-out);
+}
+
+.nav-menu:not([hidden]) {
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.nav-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--cream);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.nav-menu-link[aria-current] {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.nav-menu-last {
+  margin-top: 1.25rem;
+}
+
+.nav-menu .nav-pill {
+  min-height: 46px;
+  padding-inline: 1.35rem;
+  font-size: var(--fs-small);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--cream);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-pill-quiet:hover {
+    border-color: var(--cream);
+    background: rgba(240, 234, 224, 0.07);
+  }
+
+  .nav-pill-main:hover {
+    border-color: #fff;
+    background: #fff;
+  }
+}
+
+/* The full row needs about 900px, so it takes over from the toggle here. */
+@media (min-width: 64em) {
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2vw, 1.9rem);
+  }
+
+  .nav-toggle,
+  .nav-menu {
+    display: none;
+  }
+}
