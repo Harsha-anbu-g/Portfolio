@@ -1,5 +1,5 @@
 // The Helpers tab. Facts from the store listing, the user guide's helper chapter,
-// landingSlides.js and the founder's story (love and care first).
+// landingSlides.js and Harsha's story (love and care first).
 import { DEMO_NOTE } from "./cast";
 
 export default {
@@ -46,7 +46,7 @@ export default {
       id: "h-love-first",
       title: "Love and care first, money second",
       body: [
-        "The founder's rule for helpers: bring the love and care you would give your own grandparents. An elder should never feel the person beside them is only doing a job.",
+        "The first rule for helpers: bring the love and care you would give your own grandparents. An elder should never feel the person beside them is only doing a job.",
         "Money is part of it. Love and care come first.",
       ],
     },

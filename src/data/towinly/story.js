@@ -1,19 +1,20 @@
 // The Story tab. It opens on the Instagram story run (the six "How Towinly began" posts,
-// word for word, through artworks.js), then the facts from the two pitch decks (District 3,
-// 26 Oct 2026; investor deck, Aug to Sep 2026). Numbers are the verified ones in RESEARCH.md.
+// word for word, through artworks.js), then the facts behind them.
+// No business model, no ask and no company pages: Towinly is a project (owner, 2026-12-29).
+// Numbers are the verified ones in RESEARCH.md.
 import { AI_TOOLS, BUILD_LINE, METHOD } from "./facts";
-import { TOWINLY_INSTAGRAM, TOWINLY_LINKEDIN, TOWINLY_GITHUB_WEB, TOWINLY_GITHUB_APP, TOWINLY_VIDEO } from "./links";
+import { TOWINLY_GITHUB_WEB, TOWINLY_GITHUB_APP, TOWINLY_VIDEO } from "./links";
 
 export default {
   id: "story",
   title: "The story",
-  lead: "Told mainly the way it was told on Instagram and in the pitch: six parts from the founder, and the facts behind them.",
+  lead: "Told mainly the way it was told on Instagram: six parts from the engineer who built it, and the facts behind them.",
   bodySize: "md",
   sections: [
     {
       id: "s-origin-run",
       title: "How Towinly began, in six parts",
-      body: ["The founder told the story in six Instagram posts, in his own words. They are here as they were posted."],
+      body: ["Harsha told the story in six Instagram posts, in his own words. They are here as they were posted."],
       extra: "artworks:origin",
     },
     {
@@ -80,14 +81,6 @@ export default {
       ],
     },
     {
-      id: "s-business",
-      title: "Free, and how it could pay for itself one day",
-      body: ["Everything is free at launch, and always free for elders who cannot pay. Nothing is charged today."],
-      more: [
-        "The lines pitched to investors for later: a small share of paid tasks such as rides and errands, with companionship staying free; optional Elder Plus and Helper Pro subscriptions; optional extras for adult children; partnerships with insurers, elder-care brands and hospitals.",
-      ],
-    },
-    {
       id: "s-team",
       title: "One dream since childhood",
       body: [
@@ -125,27 +118,17 @@ export default {
       id: "s-built-live",
       title: "Built and live",
       body: [
-        "Live on the web at towinly.com. The iPhone app in Apple's review. English, French and Tamil. Built and tested by one person, ready for the first hundred elders.",
-      ],
-    },
-    {
-      id: "s-ask",
-      title: "The ask",
-      body: [
-        "Join the first mile. Pilot communities: senior centres, retirement residences, neighbourhood associations. First-wave helpers: students, volunteers, retirees giving back. Family champions: adult children who bring Towinly home to a parent. Partners and funders.",
-        "Write to help@towinly.com, or to Harsha directly.",
+        "Live on the web at towinly.com. The iPhone app in Apple's review. English, French and Tamil. Built and tested by one person.",
       ],
     },
     {
       id: "s-online",
-      title: "Towinly online",
+      title: "The story in pictures",
       body: [
-        "The feed at @towinly.trust carries the story one post at a time: the problem, the origin, the boxes, the family. The LinkedIn page and the GitHub repos hold the rest.",
+        "The story went out one picture at a time: the problem, the origin, the boxes, the family. The code is on GitHub.",
       ],
       extra: "artworks:online",
       links: [
-        { label: "Instagram", href: TOWINLY_INSTAGRAM },
-        { label: "LinkedIn", href: TOWINLY_LINKEDIN },
         { label: "The walkthrough video", href: TOWINLY_VIDEO },
         { label: "GitHub, web", href: TOWINLY_GITHUB_WEB },
         { label: "GitHub, iPhone app", href: TOWINLY_GITHUB_APP },

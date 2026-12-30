@@ -41,16 +41,6 @@ const ProjectLinks = ({ project }) => (
       <Icon name="github" size={16} /> GitHub
       <span className="visually-hidden"> code for {project.title}</span>
     </a>
-    {project.instagram && (
-      <a href={project.instagram} className="text-link" {...newTab}>
-        <Icon name="instagram" size={15} /> Instagram
-      </a>
-    )}
-    {project.linkedin && (
-      <a href={project.linkedin} className="text-link" {...newTab}>
-        <Icon name="linkedin" size={15} /> LinkedIn
-      </a>
-    )}
   </div>
 );
 

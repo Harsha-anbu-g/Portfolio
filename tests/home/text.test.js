@@ -34,7 +34,7 @@ test("splitLead keeps a sentence whole when there is nowhere to cut", () => {
 });
 
 test("every resume bullet keeps its exact words after the split", () => {
-  assert.equal(bullets.length, 17);
+  assert.equal(bullets.length, 13);
   for (const bullet of bullets) {
     const { lead, rest } = splitLead(bullet);
     assert.equal(lead + rest, bullet);

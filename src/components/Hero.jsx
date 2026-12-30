@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import profile from "../data/profile";
-import { newTab } from "../lib/links";
 import { prefersReducedMotion } from "../lib/motion";
 import ContactLinks from "./ui/ContactLinks";
 
@@ -49,10 +48,7 @@ export default function Hero() {
             <br />
             {otherNames.join(" ")}
           </h1>
-          <p className="hero-role">
-            {profile.title} · Founder of{" "}
-            <a href={profile.founderOf.url} {...newTab}>{profile.founderOf.name}</a>
-          </p>
+          <p className="hero-role">{profile.title}</p>
           <p className="hero-degree">{profile.degree}</p>
           <p className="hero-status">Open to opportunities</p>
 

@@ -65,7 +65,7 @@ function visualFor(card, index, fallbackPhoto) {
   let visual = card.visual || null;
   if (extra.photo) visual = { kind: "photo", photo: extra.photo };
   if (extra.panel) visual = { kind: "panel", ...extra.panel };
-  if (extra.founder) visual = { kind: "founder" };
+  if (extra.portrait) visual = { kind: "portrait" };
   if (!visual) visual = { kind: "photo", photo: fallbackPhoto };
   const tone = visual.kind === "panel" ? "deep" : visual.kind === "shots" ? (index % 2 ? "tint" : "deep") : "tint";
   return { ...visual, bg: extra.bg || null, tone: extra.bg ? "photo" : tone };

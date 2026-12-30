@@ -51,17 +51,6 @@
   line-height: 1.4;
 }
 
-.hero-role a {
-  position: relative;
-  display: inline-block;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-  transition: color 180ms ease;
-}
-
 .hero-degree {
   margin-top: 0.3rem;
   color: var(--cream-mute);
@@ -140,12 +129,6 @@
     rgb(32 28 21 / 0.06) calc(var(--fade-length) * 0.9),
     rgb(32 28 21 / 0) var(--fade-length)
   );
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-role a:hover {
-    color: var(--gold);
-  }
 }
 
 @media (max-width: 53.6875em) {

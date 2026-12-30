@@ -104,9 +104,7 @@
 .closing-values li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
 .online-row { list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 560px; display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .online-row li { animation: words-in 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
-.online-row a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-soft); transition: transform 220ms var(--ease-out); }
-.online-row img { display: block; width: 100%; height: auto; }
-@media (hover: hover) and (pointer: fine) { .online-row a:hover { transform: translateY(-3px) rotate(-1deg); } }
+.online-row img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line-soft); }
 .reunion-steps { counter-reset: step; list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 440px; display: grid; gap: 10px; }
 .reunion-steps li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; font-size: 0.98rem; line-height: 1.4; animation: words-in 380ms var(--ease-out) both; animation-delay: calc(var(--i) * 55ms); }
 .reunion-steps li::before { content: counter(step); width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; font-size: 0.82rem; font-weight: 700; background: var(--accent-ink); color: #fff; }
@@ -117,6 +115,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rung, .cast-card, .compare-row, .online-row li, .reunion-steps li, .plain-list li { animation: fade-in 160ms ease both !important; }
-  .ladder-climb, .score-cell, .rung-bar, .rung-num, .gallery-dot::before, .score-part, .online-row a { transition: none !important; }
+  .ladder-climb, .score-cell, .rung-bar, .rung-num, .gallery-dot::before, .score-part { transition: none !important; }
   .score-cell[data-on="true"], .rung[aria-selected="true"] .rung-bar { transform: none; }
 }

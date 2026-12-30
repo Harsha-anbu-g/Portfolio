@@ -60,7 +60,6 @@ test("the headline and job titles match the resume", () => {
   assert.deepEqual(
     profile.experience.map((job) => job.role),
     [
-      "Founder and Software Engineer",
       "Backend Developer",
       "Data Assurance Analyst",
       "Software Developer (Java)",
@@ -74,7 +73,11 @@ const fingerprint = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
 test("the job bullets are the approved ones, word for word", () => {
-  assert.equal(fingerprint(profile.experience.map((job) => job.bullets)), "188f0145f94c6e01");
+  assert.equal(fingerprint(profile.experience.map((job) => job.bullets)), "6f65659a4368786a");
+});
+
+test("the Towinly project bullets are the approved ones, word for word", () => {
+  assert.equal(fingerprint(project("Towinly").bullets), "f3a9ec64282a5cc8");
 });
 
 test("the About text is the approved one, word for word", () => {
@@ -101,9 +104,24 @@ test("the Towinly numbers are the ones on the resume", () => {
   });
 });
 
-test("the Towinly address reads exactly www.towinly.com, in the project and in the job", () => {
+test("the Towinly address reads exactly www.towinly.com", () => {
   assert.equal(hostOf(project("Towinly").live), "www.towinly.com");
-  assert.equal(hostOf(profile.experience[0].website), "www.towinly.com");
+});
+
+test("Towinly is a project: not in the jobs, and nothing says founder", () => {
+  assert.ok(profile.experience.every((job) => job.company !== "Towinly"));
+
+  const shown = [
+    ...everyString(profile),
+    ...["src/components", "src/towinly", "src/data/towinly"]
+      .flatMap((dir) => filesUnder(join(ROOT, dir)))
+      .filter((path) => /\.(jsx?|json|html)$/.test(path))
+      .map((path) => readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")),
+  ];
+  for (const text of shown) {
+    assert.doesNotMatch(text, /founder|investor|funders|first hundred/i);
+    assert.doesNotMatch(text, /linkedin\.com\/company\/towinly|instagram\.com\/towinly/i);
+  }
 });
 
 test("the trust ladder has its seven steps and the rule", () => {

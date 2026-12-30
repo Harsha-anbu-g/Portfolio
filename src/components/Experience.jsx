@@ -3,7 +3,6 @@ import { newTab } from "../lib/links";
 import { splitLead } from "../lib/text";
 import Fold from "./ui/Fold";
 import SectionHead from "./ui/SectionHead";
-import SiteLinks from "./ui/SiteLinks";
 
 /* Phones start with this many bullets per job. Wider screens and print show them all. */
 const SHOWN_ON_PHONES = 2;
@@ -34,7 +33,7 @@ function JobBullets({ company, bullets }) {
   );
 }
 
-/* A name links to its website, except where the entry has its own row of links. */
+/* A name links to its website, when it has one. */
 const OrgName = ({ name, website }) =>
   website ? (
     <a href={website} className="org-link" {...newTab}>
@@ -56,19 +55,11 @@ const Facts = ({ facts }) => (
 const Job = ({ job }) => (
   <article className="rail entry">
     <header>
-      {job.ownVenture && (
-        <p className="chip">
-          <span aria-hidden="true">★</span> Own product
-        </p>
-      )}
       <h4>{job.role}</h4>
       <p className="entry-org">
-        <OrgName name={job.company} website={job.ownVenture ? null : job.website} />
+        <OrgName name={job.company} website={job.website} />
       </p>
       <Facts facts={[job.period, job.location]} />
-      {job.ownVenture && (
-        <SiteLinks site={job.website} instagram={job.instagram} linkedin={job.linkedin} />
-      )}
     </header>
     <JobBullets company={job.company} bullets={job.bullets} />
   </article>

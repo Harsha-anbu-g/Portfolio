@@ -14,6 +14,12 @@ const isRule = (l) => /^=+$/.test(l) || /^#+$/.test(l);
 // Owner call 2026-12-12: the portfolio never names his city. The one caption that
 // does loses those two words here; everything else stays word for word.
 const withoutCity = (s) => s.replace(/ in Montreal\b/g, "");
+// Owner call 2026-12-29: Towinly is a project here, so nothing calls him its founder.
+const withoutFounder = (s) =>
+  s
+    .replace(/,? ?\bfounder of Towinly\b/gi, "")
+    .replace(/\ba founder's note\b/gi, "a personal note")
+    .replace(/\bthe founder\b/gi, "Harsha");
 
 function captionBlock(n) {
   const start = captions.findIndex((l) => l.startsWith(`IMAGE: towinly-ig-${n}-`));
@@ -27,6 +33,7 @@ function captionBlock(n) {
   const paragraphs = body
     .map((s) => s.replace(/\s*🐢\s*$/, "").replace(/^🐢\s*/, "").trim())
     .map(withoutCity)
+    .map(withoutFounder)
     .filter((s) => s && !s.startsWith("#") && !/^The website is live now/.test(s) && !/Link in bio/.test(s));
   let part = null;
   const m = paragraphs[0]?.match(/^Part (\d) of 6\.$/);
@@ -44,7 +51,7 @@ function altText(file) {
   const lines = [];
   for (let i = at + 1; i < altFile.length && altFile[i].trim(); i++) lines.push(altFile[i].trim());
   // The artwork's foot carries the brand line exactly; the alt text describes it in title case.
-  return lines.join(" ").replace(/it takes two to win\.?/gi, "It takes two To Win.");
+  return withoutFounder(lines.join(" ")).replace(/it takes two to win\.?/gi, "It takes two To Win.");
 }
 
 const out = {};
@@ -58,6 +65,10 @@ const CITY = /montr[eé]al/i;
 const leaked = Object.entries(out).filter(([, post]) => CITY.test(JSON.stringify(post)));
 if (leaked.length > 0) {
   throw new Error(`city name still present in post(s) ${leaked.map(([n]) => n).join(", ")}; extend withoutCity`);
+}
+const titled = Object.entries(out).filter(([, post]) => /founder/i.test(JSON.stringify(post)));
+if (titled.length > 0) {
+  throw new Error(`"founder" still present in post(s) ${titled.map(([n]) => n).join(", ")}; extend withoutFounder`);
 }
 const gen = new URL("../src/data/towinly/generated/", import.meta.url).pathname;
 mkdirSync(gen, { recursive: true });

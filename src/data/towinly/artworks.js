@@ -18,5 +18,6 @@ const art = (n) => ({ post: n, ...manifest[captions[n].file], ...captions[n] });
 /** "How Towinly began", parts 1 to 6, in order. */
 export const ORIGIN_RUN = ["37", "38", "39", "42", "40", "41"].map(art);
 
-/** The row at the end of the Story tab, each linking to the Instagram account. */
-export const ONLINE_ROW = ["02", "37", "38", "39", "42", "40", "41", "47"].map(art);
+/** The row at the end of the Story tab, as plain pictures.
+    Post 41 stays out: its artwork is signed "Founder of Towinly" (owner, 2026-12-29). */
+export const ONLINE_ROW = ["02", "37", "38", "39", "42", "40", "47"].map(art);

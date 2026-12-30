@@ -59,7 +59,7 @@ function Widget({ name, section }) {
 function Foreground({ visual, title }) {
   if (visual.kind === "shots") return <PhoneGallery shots={shots(visual.shots)} label={title} />;
   if (visual.kind === "photo") return <PhotoImg name={visual.photo} className="visual-photo" eager />;
-  if (visual.kind === "founder") {
+  if (visual.kind === "portrait") {
     return <img className="visual-photo" src="/harsha-photo.webp" width="1536" height="1024" alt="Harshavardhan Anbu Gowri, who built Towinly." decoding="async" />;
   }
   if (visual.kind === "art") {

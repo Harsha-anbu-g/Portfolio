@@ -7,7 +7,7 @@ export default function Footer() {
         <SocialRow />
         <p className="page-foot-line">
           Built by Harshavardhan Anbu Gowri. Every fact on this page comes from the app, its code,
-          or the founder's own notes. Photographs from Pexels, used under the Pexels licence.
+          or his own notes. Photographs from Pexels, used under the Pexels licence.
         </p>
       </div>
     </footer>

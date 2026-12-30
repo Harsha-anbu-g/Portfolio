@@ -2,8 +2,6 @@
 export const TOWINLY_SITE = "https://www.towinly.com/";
 export const TOWINLY_PHONE_WEB = "https://www.towinly.com/app";
 export const DEMO_LOGIN = "https://www.towinly.com/login";
-export const TOWINLY_INSTAGRAM = "https://www.instagram.com/towinly.trust/";
-export const TOWINLY_LINKEDIN = "https://www.linkedin.com/company/towinly/";
 export const TOWINLY_GITHUB_WEB = "https://github.com/Harsha-anbu-g/Towinly";
 export const TOWINLY_GITHUB_APP = "https://github.com/Harsha-anbu-g/Towinly-App";
 export const TOWINLY_VIDEO =
@@ -12,8 +10,6 @@ export const TOWINLY_HELP_EMAIL = "help@towinly.com";
 
 export const TOWINLY_LINKS = [
   { label: "towinly.com", href: TOWINLY_SITE, icon: "globe" },
-  { label: "Instagram", href: TOWINLY_INSTAGRAM, icon: "instagram" },
-  { label: "LinkedIn", href: TOWINLY_LINKEDIN, icon: "linkedin" },
   { label: "GitHub, web", href: TOWINLY_GITHUB_WEB, icon: "github" },
   { label: "GitHub, iPhone app", href: TOWINLY_GITHUB_APP, icon: "github" },
   { label: "Walkthrough video", href: TOWINLY_VIDEO, icon: "video" },

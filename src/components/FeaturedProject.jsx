@@ -31,7 +31,7 @@ const FeaturedHead = () => (
   <header className="featured-head">
     <div>
       <p className="chip">
-        <span aria-hidden="true">★</span> Featured Project
+        <span aria-hidden="true">★</span> Personal Project
       </p>
       <h2>
         <img src="/towin-logo.png" alt="" width={64} height={64} />
@@ -52,7 +52,7 @@ const FeaturedHead = () => (
           <Icon name="github" /> iOS App Source
         </a>
       </div>
-      <SiteLinks site={towinly.live} instagram={towinly.instagram} linkedin={towinly.linkedin} />
+      <SiteLinks site={towinly.live} />
     </div>
   </header>
 );

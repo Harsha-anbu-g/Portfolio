@@ -4,21 +4,17 @@ const GRAD_CSSE_COURSES =
 const GRAD_ENCS_COURSES =
   "https://www.concordia.ca/academics/graduate/calendar/current/gina-cody-school-of-engineering-and-computer-science-courses/engineering-and-computer-science-courses.html";
 
-/* Towinly's public surfaces. Declared once so the work-history entry and the
-   project entry can never drift apart. The Instagram and LinkedIn URLs match
-   the links in the product's own site footer. */
+/* Towinly's website. Its Instagram and LinkedIn pages are left out on purpose (owner, 2026-12-29). */
 const TOWINLY_SITE = "https://www.towinly.com/";
-const TOWINLY_INSTAGRAM = "https://www.instagram.com/towinly.trust/";
-const TOWINLY_LINKEDIN = "https://www.linkedin.com/company/towinly/";
 
 const profile = {
   name: "Harshavardhan Anbuchezhian Gowri",
   initials: "HG",
   photo: "/harsha-photo.webp",
   /* Rendered as the hero role line. The page <title> is set separately in index.html.
-     founderOf adds "· Founder of <name>" with the name linked to the site. */
+     The title stands alone (owner, 2026-12-29): Towinly is a project, never a job or a
+     company he runs, so it is not named up here. */
   title: "Software Engineer",
-  founderOf: { name: "Towinly", url: TOWINLY_SITE },
   /* Shown in the hero as a second, smaller line under the title. */
   degree: "Master's in Applied Computer Science, Canada",
   headline:
@@ -164,24 +160,6 @@ const profile = {
 
   experience: [
     {
-      role: "Founder and Software Engineer",
-      company: "Towinly",
-      // Von Restorff: the one entry that is his own product, marked as such.
-      ownVenture: true,
-      website: TOWINLY_SITE,
-      instagram: TOWINLY_INSTAGRAM,
-      linkedin: TOWINLY_LINKEDIN,
-      location: "Canada",
-      period: "Mar 2026 \u2013 Present",
-      bullets: [
-        // Resume bullets, word for word (the domain keeps its www, as everywhere on this site).
-        "Built and deployed a full stack platform solo + AI, live at www.towinly.com on its own Spring Boot server and PostgreSQL database with 129 REST endpoints; pushed 895 commits to GitHub, demonstrating ownership from design to rollout.",
-        "Shipped a React Native, Expo, and TypeScript iOS app to TestFlight with 57 screens, 1,445 Jest tests, and 415 commits; submitted it to the App Store, now under Apple review, demonstrating thorough testing and attention to quality.",
-        "Cut 90 vulnerable dependency paths to 0 and grew the suite to 1,048 JUnit tests with SonarQube and Snyk in GitHub Actions, demonstrating high-quality code and CI/CD practice.",
-        "Designed a custom AI-accelerated workflow using Claude Code with reusable skills, sub-agents, and custom MCP servers; automated scaffolding, JPA mapping and test generation across 20 modules, demonstrating AI awareness in software development.",
-      ],
-    },
-    {
       role: "Backend Developer",
       company: "Vosyn",
       location: "Canada",
@@ -231,6 +209,11 @@ const profile = {
       tech: ["React 19", "React Native", "Expo", "Spring Boot", "Apache Kafka", "PostgreSQL", "pgvector", "Redis", "JWT", "WebSocket", "Docker", "Claude Code", "MCP", "OpenAI"],
       bullets: [
         "Built Towinly, a platform that connects elderly people with younger helpers nearby. Trust grows in seven stages, and each stage unlocks more contact: messages first, then phone and video calls, then meeting in person.",
+        // Resume bullets, word for word (the domain keeps its www, as everywhere on this site).
+        "Built and deployed a full stack platform solo + AI, live at www.towinly.com on its own Spring Boot server and PostgreSQL database with 129 REST endpoints; pushed 895 commits to GitHub, demonstrating ownership from design to rollout.",
+        "Shipped a React Native, Expo, and TypeScript iOS app to TestFlight with 57 screens, 1,445 Jest tests, and 415 commits; submitted it to the App Store, now under Apple review, demonstrating thorough testing and attention to quality.",
+        "Cut 90 vulnerable dependency paths to 0 and grew the suite to 1,048 JUnit tests with SonarQube and Snyk in GitHub Actions, demonstrating high-quality code and CI/CD practice.",
+        "Designed a custom AI-accelerated workflow using Claude Code with reusable skills, sub-agents, and custom MCP servers; automated scaffolding, JPA mapping and test generation across 20 modules, demonstrating AI awareness in software development.",
       ],
       // Owner call 2026-12-12: the portfolio shows the resume's Towinly numbers.
       // They are the true counts on origin/main of both repos on 2026-10-08
@@ -249,8 +232,6 @@ const profile = {
       github: "https://github.com/Harsha-anbu-g/Towinly",
       appGithub: "https://github.com/Harsha-anbu-g/Towinly-App",
       live: TOWINLY_SITE,
-      instagram: TOWINLY_INSTAGRAM,
-      linkedin: TOWINLY_LINKEDIN,
       video: "https://www.linkedin.com/posts/harsha-anbu-gowri_fullstackdeveloper-springboot-java-ugcPost-7481541368083918848-WYBQ/",
       /* The whole product explained on one page, six kinds of reader (/towinly/). */
       whyTowinly: {

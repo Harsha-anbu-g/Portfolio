@@ -47,7 +47,8 @@ Palette and fonts locked 2026-07-10 (owner: "I love the golden one"). Home page 
 - Page frame: one container shared by the menu and every section, and one heading style (`SectionHead`). No watermark words, no small capital label above a heading.
 - The rail: Experience, Skills and Coursework hang from a narrow left column (who, when, which) with the detail on the right (`.rail` in `layout.css`).
 - Hairlines and space separate things. Boxes are the exception: the ink-filled Why Towinly card (owner's request) and the benchmark chart.
-- One label device, the gold `.chip`: Featured Project, Featured above, Own product.
+- One label device, the gold `.chip`: Personal Project, Featured above.
+- Towinly is a personal project, never a job or a company (owner, 2026-12-29): no "founder" anywhere, and it stays out of Work Experience.
 - Pictures are real: product screens, and a chart drawn from the benchmark's result files.
 - The hero photo fades into the dark band: to the left on laptops, upward on phones. Never a hard edge (owner, 2026-12-26).
 - Breakpoints are in `em`, so a visitor who enlarges the browser's text gets the phone layout before anything is cut.

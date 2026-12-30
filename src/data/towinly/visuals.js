@@ -1,6 +1,6 @@
 // The picture on each card, keyed by card id. A card with a phone screen, an artwork or an
 // interactive piece keeps it; this map adds a photo behind it (bg), or replaces an empty
-// side with a photo (photo), a big number (panel), or the founder's own photo (founder).
+// side with a photo (photo), a big number (panel), or Harsha's own photo (portrait).
 // Every number here comes from the spec's fact sheet, with its source.
 export const VISUALS = {
   // Elders
@@ -35,10 +35,10 @@ export const VISUALS = {
   "s-why-now": { panel: { big: "13% → 78%", small: "of Americans over 65 with a smartphone, 2012 to 2025 (Pew Research Center)" }, bg: "phone-chat-hands" },
   "s-why-matters": { panel: { big: "50%", small: "better odds of survival with strong social ties, across 148 studies (PLOS Medicine, 2010)" }, bg: "teapot-two-cups" },
   "s-solution": { photo: "walk-forest-far" },
-  "s-business": { panel: { big: "Free", small: "and always free for elders who cannot pay" }, bg: "coffee-flowers" },
-  "s-team": { founder: true },
+  "s-team": { portrait: true },
+  // Post 6's artwork is signed with a title he no longer uses, so its card shows a photo.
+  "s-origin-run-6": { photo: "laptop-code-2" },
   "s-built-live": { panel: { big: "Live", small: "on towinly.com, with the iPhone app in Apple's review" }, bg: "laptop-code" },
-  "s-ask": { photo: "envelope" },
   // Technical
   "t-stack": { panel: { big: "Java 21 · React 19 · Expo 54", small: "Spring Boot, PostgreSQL with pgvector, Redis, Railway and Vercel" }, bg: "laptop-code-2" },
   "t-events": { panel: { big: "WebSocket · Push · SMS", small: "chat, alerts, and the job that watches for quiet days" }, bg: "laptop-dark" },

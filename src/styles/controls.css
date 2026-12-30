@@ -92,35 +92,6 @@
   gap: 0 1.5rem;
 }
 
-/* An address and its two accounts (see ui/SiteLinks.jsx): one line where they fit,
-   otherwise the address on the first and the accounts together on the second. */
-.site-links {
-  container-type: inline-size;
-}
-
-.site-links > div {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 1.25rem;
-  justify-items: start;
-}
-
-.site-links a:first-child {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 18em) {
-  .site-links > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container (min-width: 24.5rem) {
-  .site-links > div {
-    display: flex;
-  }
-}
-
 /* The one label device: a small gold pill for the odd one out. */
 .chip {
   display: inline-flex;

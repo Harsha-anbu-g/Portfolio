@@ -13,10 +13,6 @@
   line-height: 1.25;
 }
 
-.entry .chip {
-  margin-bottom: 0.75rem;
-}
-
 .entry-org {
   margin-top: 0.3rem;
   color: var(--ink);
@@ -36,10 +32,6 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
   transition: color 180ms ease;
-}
-
-.entry .site-links {
-  margin-top: 0.25rem;
 }
 
 .job-bullets {
